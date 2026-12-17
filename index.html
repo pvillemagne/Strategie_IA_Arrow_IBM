@@ -201,25 +201,20 @@
 </head>
 <body>
 <div id="app" data-theme="dark">
-  <header class="shell">
-  <div class="shell-brand">
-    <div class="shell-logo">
-      <span class="shell-ibm">IBM</span>
-      <span class="shell-sep"></span>
-      <span class="shell-rh">Red Hat</span>
+  <header class="shell-bar">
+    <div class="shell-brand">
+      <span class="shell-wordmark">Arrow ECS France</span>
+      <span class="shell-divider"></span>
+      <button id="view-ia" class="view-btn active" type="button">Stratégie IA</button>
+      <button id="view-obs" class="view-btn" type="button">Observabilité</button>
     </div>
-    <span class="shell-sep"></span>
-    <span class="shell-title">Stratégie IA — Arrow ECS France</span>
-    <span class="shell-sep" style="margin-left:12px;"></span>
-    <button id="view-ia" class="view-btn active" type="button" style="font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#78a9ff;background:transparent;border:1px solid #2d4a9e;padding:0 12px;height:26px;cursor:pointer;transition:all 0.12s;" onmouseover="this.style.background='rgba(69,137,255,0.2)'" onmouseout="if(!this.classList.contains('active'))this.style.background='transparent'">Stratégie IA</button>
-    <button id="view-obs" class="view-btn" type="button" style="font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#3ddbd9;background:transparent;border:1px solid #0a3a3a;padding:0 12px;height:26px;cursor:pointer;transition:all 0.12s;" onmouseover="this.style.background='rgba(0,167,164,0.2)'" onmouseout="if(!this.classList.contains('active'))this.style.background='transparent'">Observabilité</button>
-  </div>
-  <div class="shell-meta">Focus Produits <strong>2026</strong> &nbsp;
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Changer le thème" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;color:#8d8d8d;cursor:pointer;font-size:16px;vertical-align:middle;">
-      <span class="icon-glyph" aria-hidden="true">◐</span>
-    </button>
-  </div>
-</header>
+    <div class="shell-meta">
+      <span class="shell-year">Focus Produits IBM <strong>2026</strong></span>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Changer le thème">
+        <span class="icon-glyph" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
   <div class="sub-bar">
     <span class="sub-bar-title" id="sub-bar-title">Portfolio IA IBM — 9 domaines stratégiques</span>
     <span class="sub-bar-sep"></span>
