@@ -30,11 +30,15 @@
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html, body { height: 100%; }
   body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  #page { display: flex; flex-direction: column; height: 100vh; }
+  #page-body { flex: 1; overflow-y: auto; }
+  #page-body::-webkit-scrollbar { width: 6px; }
+  #page-body::-webkit-scrollbar-thumb { background: #393939; }
 
   /* ── Shell bar ── */
-  .shell { height: 48px; background: #161616; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #393939; position: sticky; top: 0; z-index: 100; }
+  .shell { height: 48px; background: #161616; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #393939; flex-shrink: 0; }
   .shell-brand { display: flex; align-items: center; gap: 10px; }
   .shell-logo { display: flex; align-items: center; gap: 8px; }
   .shell-ibm { font-family: var(--mono); font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
@@ -45,7 +49,7 @@
   .shell-meta strong { color: #c6c6c6; font-weight: 500; }
 
   /* ── Hero ── */
-  .hero { padding: 64px 24px 48px; max-width: 1100px; margin: 0 auto; }
+  .hero { padding: 20px 24px 16px; max-width: 1100px; margin: 0 auto; }
   .hero-eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 16px; }
   .hero-title { font-size: 42px; font-weight: 300; line-height: 1.15; color: var(--text); margin-bottom: 8px; }
   .hero-title strong { font-weight: 700; color: var(--ibm-blue); }
@@ -54,19 +58,19 @@
   .hero-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--ibm-blue), var(--rh-red-soft)); margin-bottom: 40px; }
 
   /* ── Section ── */
-  .section { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; }
-  .section-label { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .section { max-width: 1100px; margin: 0 auto; padding: 0 24px 16px; }
+  .section-label { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 
   /* ── App cards ── */
-  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; margin-bottom: 2px; }
-  .app-card { background: var(--layer); border: 1px solid var(--border); padding: 28px 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 12px; transition: background 0.15s, border-color 0.15s; position: relative; overflow: hidden; }
+  .apps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  .app-card { background: var(--layer); border: 1px solid var(--border); padding: 16px 18px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; transition: background 0.15s, border-color 0.15s; position: relative; overflow: hidden; }
   .app-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--card-accent, var(--ibm-blue)); }
   .app-card:hover { background: var(--layer2); border-color: var(--card-accent, var(--ibm-blue)); }
   .app-card-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--card-accent, var(--ibm-blue)); }
-  .app-card-title { font-size: 20px; font-weight: 600; color: var(--text); line-height: 1.25; }
-  .app-card-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; flex: 1; }
-  .app-card-cta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--card-accent, var(--ibm-blue)); margin-top: 4px; }
-  .app-card-arrow { font-size: 14px; transition: transform 0.15s; }
+  .app-card-title { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.25; }
+  .app-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; flex: 1; }
+  .app-card-cta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--card-accent, var(--ibm-blue)); }
+  .app-card-arrow { font-size: 13px; transition: transform 0.15s; }
   .app-card:hover .app-card-arrow { transform: translateX(4px); }
 
   /* ── Synergy themes grid ── */
@@ -89,7 +93,7 @@
   .product-cat { font-family: var(--mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
 
   /* ── Footer ── */
-  .page-footer { border-top: 1px solid var(--border); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .page-footer { border-top: 1px solid var(--border); padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
   .page-footer-left { font-family: var(--mono); font-size: 11px; color: #8d8d8d; text-transform: uppercase; letter-spacing: 0.06em; }
   .page-footer-left strong { color: #c6c6c6; font-weight: 500; }
   .page-footer-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -118,6 +122,7 @@
 </style>
 </head>
 <body>
+<div id="page">
 
 <!-- Shell bar -->
 <header class="shell">
@@ -133,9 +138,11 @@
   <div class="shell-meta">Focus Produits <strong>2026</strong></div>
 </header>
 
+<div id="page-body">
+
 <!-- Hero -->
-<section class="hero" style="padding-top:40px;padding-bottom:32px;">
-  <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;max-width:1100px;margin:0 auto;">
+<section class="hero">
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;max-width:1100px;margin:0 auto;">
 
     <!-- Logo Arrow — gauche -->
     <div style="display:flex;justify-content:flex-start;align-items:center;">
@@ -196,8 +203,17 @@
       <span class="app-card-cta">Explorer <span class="app-card-arrow">→</span></span>
     </a>
 
+    <a href="./ia-solutions.html" class="app-card" style="--card-accent:#ee5396">
+      <span class="app-card-eyebrow">Solutions IA · 9 domaines · Produits détaillés</span>
+      <span class="app-card-title">Solutions IA IBM</span>
+      <span class="app-card-desc">Rosace interactive des 9 solutions IA IBM 2026 : chaque domaine (Power11, Fusion, watsonx, IBM Bob, Orchestrate, Governance, Guardium, Confluent, Cyberrésilience) est détaillé avec tous ses produits, différenciateurs et concurrents.</span>
+      <span class="app-card-cta">Explorer les produits <span class="app-card-arrow">→</span></span>
+    </a>
+
   </div>
 </section>
+
+</div><!-- /#page-body -->
 
 <!-- Footer -->
 <footer class="page-footer">
@@ -229,6 +245,10 @@
       <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M22 16a6 6 0 1 1-6-6 6 6 0 0 1 6 6zm-6-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm-8-5h4v2H8zm0 6h4v2H8zm0 6h4v2H8zm12-5h4v2h-4zm0 6h4v2h-4z"/></svg>
       Solutions IA
     </a>
+    <a href="./ia-solutions.html" class="footer-link" style="border-color:#7a2060;color:#ee5396;">
+      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12zm0-20a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm0 14a6 6 0 1 1 6-6 6 6 0 0 1-6 6zm0-10a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/></svg>
+      Produits IA IBM
+    </a>
     <a href="https://arrow-ojhj.github.io/synergies-map/?lang=fr" target="_blank" rel="noopener" class="footer-link synergies">
       <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M19.41 15.59L13.83 10l1.41-1.41L21 10.17l-5.76 5.76zm-6.82 0L18 21.17 16.59 22.59 11 17l5.76-5.76zM16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/></svg>
       Synergies Portfolio
@@ -243,6 +263,8 @@
     </a>
   </div>
 </footer>
+
+</div><!-- /#page -->
 
 </body>
 </html>

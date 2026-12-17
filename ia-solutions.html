@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; frame-ancestors 'none'">
+<title>Solutions IA IBM — Arrow ECS France</title>
+<style>
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/IBMPlexSans-400.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/IBMPlexSans-500.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/IBMPlexSans-600.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/IBMPlexSans-700.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/IBMPlexMono-400.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/IBMPlexMono-500.woff2') format('woff2'); }
+
+  :root {
+    --cds-background: #f0eeff;
+    --cds-layer-01: #e8e0ff;
+    --cds-border-subtle-01: #c5b8f5;
+    --cds-border-subtle-02: #a78bfa;
+    --cds-text-primary: #1a0533;
+    --cds-text-secondary: #3b1a6e;
+    --cds-text-helper: #5b3a9e;
+    --cds-background-hover: #ddd0ff;
+    --cds-interactive: #0f62fe;
+    --font-sans: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+    --relay-bg: #0f62fe;
+    --conn-line: #0f62fe;
+    --satellite-border: #4589ff;
+    --satellite-border-active: #0f62fe;
+  }
+  [data-theme="dark"] {
+    --cds-background: #0a0d1a;
+    --cds-layer-01: #111428;
+    --cds-border-subtle-01: #1e2545;
+    --cds-border-subtle-02: #2d3a6e;
+    --cds-text-primary: #dde6ff;
+    --cds-text-secondary: #8fa8e8;
+    --cds-text-helper: #4a65b8;
+    --cds-background-hover: #1a2040;
+    --relay-bg: #4589ff;
+    --conn-line: #4589ff;
+    --satellite-border: #3d4575;
+    --satellite-border-active: #4589ff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--cds-text-primary); background: var(--cds-background); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+
+  /* ── Shell bar ── */
+  .shell-bar { height: 48px; background: #161616; color: #fff; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .shell-brand { display: inline-flex; align-items: center; }
+  .shell-wordmark { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: #fff; }
+  .shell-divider { display: inline-block; width: 1px; height: 16px; background: #393939; margin: 0 12px; }
+  .shell-product { font-family: var(--font-sans); font-size: 14px; font-weight: 400; color: #c6c6c6; }
+  .shell-meta { display: flex; align-items: center; }
+  .shell-year { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #8d8d8d; padding: 0 16px; }
+  .shell-year strong { color: #c6c6c6; }
+  .theme-btn { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #c6c6c6; cursor: pointer; font-size: 18px; transition: background-color 0.11s; }
+  .theme-btn:hover { background: #353535; color: #fff; }
+  .icon-glyph { display: inline-block; transition: transform 0.2s ease; }
+  [data-theme="dark"] .icon-glyph { transform: rotate(180deg); }
+
+  /* ── Sub bar ── */
+  .sub-bar { height: 40px; background: var(--cds-background); border-bottom: 1px solid var(--cds-border-subtle-01); display: flex; align-items: center; padding: 0 16px; gap: 12px; flex-shrink: 0; }
+  .sub-bar-title { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); }
+  .sub-bar-sep { flex: 1; }
+  .sub-bar-hint { font-family: var(--font-mono); font-size: 11px; color: var(--cds-text-helper); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── Layout ── */
+  #main { display: flex; flex: 1; overflow: hidden; }
+  #map-area { position: relative; flex: 1; overflow: hidden; background: var(--cds-background); }
+  #map-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+  /* ── Sidebar ── */
+  #sidebar { width: 420px; flex-shrink: 0; border-left: 1px solid var(--cds-border-subtle-01); background: var(--cds-layer-01); display: flex; flex-direction: column; overflow: hidden; }
+  #sidebar-header { height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--cds-border-subtle-01); flex-shrink: 0; }
+  .sidebar-title { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); }
+  #close-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--cds-border-subtle-02); color: var(--cds-text-secondary); font-size: 18px; cursor: pointer; }
+  #close-btn:hover { background: var(--cds-background-hover); }
+  #sidebar-inner { flex: 1; overflow-y: auto; padding: 20px 16px; }
+  #sidebar-inner::-webkit-scrollbar { width: 6px; }
+  #sidebar-inner::-webkit-scrollbar-thumb { background: var(--cds-border-subtle-02); }
+
+  /* ── Sidebar content ── */
+  .sb-eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); margin-bottom: 8px; }
+  .sb-name { font-size: 22px; font-weight: 300; line-height: 1.2; color: var(--cds-text-primary); margin-bottom: 4px; }
+  .sb-name strong { font-weight: 700; }
+  .sb-subtitle { font-size: 13px; color: var(--cds-text-secondary); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--cds-border-subtle-01); }
+  .sb-section-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cds-text-helper); margin-bottom: 8px; margin-top: 20px; padding-bottom: 4px; border-bottom: 1px solid var(--cds-border-subtle-01); }
+  .sb-section-label:first-of-type { margin-top: 0; }
+  .sb-desc { font-size: 13px; line-height: 1.6; color: var(--cds-text-secondary); margin-bottom: 12px; }
+  .sb-value { font-size: 13px; line-height: 1.5; color: var(--cds-text-primary); background: var(--cds-background); padding: 12px; border-left: 3px solid var(--cds-interactive); margin-bottom: 16px; }
+
+  /* Products list */
+  .sb-products-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+  .sb-product-chip { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--cds-background); border: 1px solid var(--cds-border-subtle-01); font-size: 12px; font-weight: 500; color: var(--cds-text-primary); }
+  .chip-dot { width: 8px; height: 8px; background: var(--relay-bg); flex-shrink: 0; }
+
+  /* Questions */
+  .sb-questions { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+  .sb-question-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px; background: var(--cds-background); border: 1px solid var(--cds-border-subtle-01); font-size: 12px; line-height: 1.4; color: var(--cds-text-primary); }
+  .sb-q-icon { flex-shrink: 0; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; background: var(--cds-interactive); color: #fff; font-size: 10px; font-weight: 600; border-radius: 50%; margin-top: 1px; }
+
+  /* Sub-nodes product cards */
+  .sb-product-card { background: var(--cds-background); border: 1px solid var(--cds-border-subtle-01); border-left: 3px solid var(--relay-bg); padding: 12px; margin-bottom: 10px; }
+  .sb-product-card-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; cursor: pointer; }
+  .sb-product-card-dot { width: 10px; height: 10px; background: var(--relay-bg); flex-shrink: 0; margin-top: 4px; }
+  .sb-product-card-name { font-size: 13px; font-weight: 700; color: var(--cds-text-primary); line-height: 1.3; }
+  .sb-product-card-sub { font-size: 11px; color: var(--cds-text-secondary); margin-top: 2px; font-family: var(--font-mono); }
+  .sb-product-card-body { padding-top: 8px; border-top: 1px solid var(--cds-border-subtle-01); }
+  .sb-product-desc { font-size: 12px; line-height: 1.5; color: var(--cds-text-secondary); margin-bottom: 8px; }
+  .sb-product-value { font-size: 12px; line-height: 1.4; color: var(--cds-text-primary); background: var(--cds-layer-01); padding: 8px 10px; border-left: 2px solid var(--cds-interactive); margin-bottom: 8px; }
+  .sb-diff-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cds-text-helper); margin-bottom: 5px; }
+  .sb-diff-list { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+  .sb-diff-item { font-size: 11px; color: var(--cds-text-secondary); padding: 3px 8px; border-left: 2px solid var(--cds-border-subtle-02); }
+  .sb-competitor-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cds-text-helper); margin-bottom: 5px; }
+  .sb-competitor-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sb-competitor-chip { font-size: 10px; padding: 2px 7px; background: var(--cds-layer-01); border: 1px solid var(--cds-border-subtle-01); color: var(--cds-text-secondary); }
+
+  /* Empty state */
+  .sidebar-empty { color: var(--cds-text-secondary); font-size: 13px; line-height: 1.6; padding: 8px 0; }
+  .empty-hint { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-helper); margin-top: 12px; }
+
+  /* ── Footer ── */
+  #footer { border-top: 1px solid var(--cds-border-subtle-01); background: var(--cds-background); padding: 6px 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 7px; flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); }
+  #footer strong { color: var(--cds-text-primary); font-weight: 500; margin-right: 4px; }
+  #footer-info { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+  #footer-btns { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+  .footer-btn { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 12px; background:transparent; border:1px solid var(--cds-border-subtle-01); color:var(--cds-text-secondary); font-family:var(--font-mono); font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:0.05em; text-decoration:none; white-space:nowrap; transition:background 0.15s,color 0.15s,border-color 0.15s; }
+  .footer-btn:hover { background:var(--cds-layer-01); color:var(--cds-text-primary); }
+
+  /* ── SVG rosace ── */
+  .conn-line { stroke-width: 2.5; fill: none; opacity: 0.95; transition: opacity 0.18s, stroke-width 0.15s; }
+  .conn-line.active { opacity: 1; stroke-width: 4; }
+  .conn-line.dimmed { opacity: 0.08; }
+  .relay-node { cursor: pointer; }
+  .relay-circle { fill: var(--relay-bg); transition: fill 0.15s; }
+  .relay-node:hover .relay-circle, .relay-node.active .relay-circle { fill: #ee5396; }
+  .relay-node.dimmed { opacity: 0.2; }
+  .sat-node { cursor: pointer; }
+  .sat-node.dimmed { opacity: 0.2; }
+  .sat-pill { rx: 22; fill: var(--cds-layer-01); stroke: var(--satellite-border); stroke-width: 2; transition: stroke 0.15s, fill 0.15s; }
+  .sat-node:hover .sat-pill, .sat-node.active .sat-pill { stroke: var(--satellite-border-active); stroke-width: 2.5; fill: var(--cds-background-hover); }
+  .hub-circle { fill: url(#hubGrad); }
+  .hub-text-main { font-family: 'IBM Plex Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .hub-text-sub { font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; fill: rgba(255,255,255,0.9); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .sat-label { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 700; fill: var(--cds-text-primary); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .sat-sublabel { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 400; fill: var(--cds-text-secondary); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .relay-label { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 600; fill: rgba(255,255,255,0.95); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  @keyframes drawLine { from { stroke-dashoffset: var(--ll, 500); } to { stroke-dashoffset: 0; } }
+  .conn-line.anim { animation: drawLine 0.5s ease-out forwards; }
+
+  /* watsonx orbit ring */
+  .wx-ring { fill: none; stroke: #ee5396; stroke-width: 2; stroke-dasharray: 6 4; opacity: 0.5; cursor: pointer; transition: opacity 0.2s, stroke-width 0.2s; }
+  .wx-ring.active { opacity: 1; stroke-width: 2.5; stroke-dasharray: none; filter: drop-shadow(0 0 12px rgba(238,83,150,0.9)); }
+  .wx-ring:hover { opacity: 0.7; }
+  .wx-band { fill: none; stroke: #ee5396; stroke-width: 60; opacity: 0.06; transition: opacity 0.2s; }
+  .wx-band.active { opacity: 0.12; }
+  .wx-arc-text { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 700; fill: #ee5396; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.4; transition: opacity 0.2s; pointer-events: none; }
+  .wx-arc-text.active { opacity: 1; }
+  .wx-hit { fill: transparent; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="app" data-theme="dark">
+  <header class="shell-bar">
+    <div class="shell-brand">
+      <span class="shell-wordmark">Arrow ECS France</span>
+      <span class="shell-divider"></span>
+      <span class="shell-product">Solutions IA IBM — 9 domaines stratégiques 2026</span>
+    </div>
+    <div class="shell-meta">
+      <span class="shell-year">Focus Produits IBM <strong>2026</strong></span>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Changer le thème">
+        <span class="icon-glyph" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+  <div class="sub-bar">
+    <span class="sub-bar-title">Portfolio IA IBM — Rosace Solutions Arrow ECS France</span>
+    <span class="sub-bar-sep"></span>
+    <span class="sub-bar-hint">Cliquez sur un domaine pour explorer les produits</span>
+  </div>
+  <main id="main">
+    <section id="map-area" aria-label="Rosace Solutions IA IBM">
+      <svg id="map-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="hubGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#4589ff"/>
+            <stop offset="55%" stop-color="#0043ce"/>
+            <stop offset="100%" stop-color="#001141"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </section>
+    <aside id="sidebar" aria-label="Détail du domaine IA">
+      <div id="sidebar-header">
+        <span class="sidebar-title" id="sidebar-title-text">Solutions IA IBM</span>
+        <button id="close-btn" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div id="sidebar-inner">
+        <div class="sidebar-empty">
+          <p>Cliquez sur un nœud pour afficher les produits IBM détaillés.</p>
+          <p class="empty-hint">Hub central ou domaine satellite</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <footer id="footer">
+    <div id="footer-info">
+      <div><strong id="stat-nodes">9</strong>Domaines &nbsp;·&nbsp; <strong>Hub</strong> watsonx Platform</div>
+      <span style="color:var(--cds-text-helper)">Solutions IA IBM 2026</span>
+      <span style="font-family:var(--font-mono);font-size:11px;color:#8d8d8d;letter-spacing:0.04em;">Créé avec <strong style="color:#c6c6c6;font-weight:600;">IBM Bob</strong> par Arrow ECS France</span>
+    </div>
+    <div id="footer-btns">
+      <a class="footer-btn" href="./hub.html" style="border-color:#7a1010;color:#ff8080;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2C8.3 2 2 8.3 2 16s6.3 14 14 14 14-6.3 14-14S23.7 2 16 2zm0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12-5.4 12-12 12zm4-16h-3V9h-2v5H9v2h6v7h2v-7h3v-2z"/></svg>
+        Hub IBM &amp; Red Hat
+      </a>
+      <a class="footer-btn" href="./index.html" style="border-color:#2d4a9e;color:#4589ff;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12zm-2-9h-2v-5h2zm4 0h-2v-5h2zm0-7h-6V9h6z"/></svg>
+        Stratégie IA IBM
+      </a>
+      <a class="footer-btn" href="./ia.html" style="border-color:#1a3a6e;color:#78a9ff;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M22 16a6 6 0 1 1-6-6 6 6 0 0 1 6 6zm-6-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm-8-5h4v2H8zm0 6h4v2H8zm0 6h4v2H8zm12-5h4v2h-4zm0 6h4v2h-4z"/></svg>
+        Solutions IA
+      </a>
+      <a class="footer-btn" href="https://pvillemagne.github.io/Observability_Arrow_IBM/" target="_blank" rel="noopener" style="border-color:#0a3a3a;color:#3ddbd9;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M22 16a6 6 0 1 1-6-6 6 6 0 0 1 6 6zm-6-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4zM2 15H0v2h2zm4.1-7.5L4.69 9l1.41 1.41 1.42-1.42zM15 2v2h2V2zm7.5 4.1L21 7.52l1.41 1.41 1.42-1.41zM32 15h-2v2h2zm-4.1 7.5-1.41-1.41-1.42 1.41 1.42 1.42zM17 30v-2h-2v2zm-7.5-4.1 1.41-1.42-1.41-1.41-1.42 1.41z"/></svg>
+        IBM Observabilité
+      </a>
+      <a class="footer-btn" href="mailto:ibmsoftware.ecs.fr@arrow.com?subject=Solutions%20IA%20IBM&body=Bonjour%2C%0A%0AJe%20souhaite%20en%20savoir%20plus.%0A%0ACordialement%2C" style="color:#78a9ff;border-color:#0f62fe;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2.2 2L16 14.8 6.2 8zM4 24V9.9l11.4 7.6a1 1 0 0 0 1.2 0L28 9.9V24z"/></svg>
+        Contact Arrow ECS France
+      </a>
+      <a class="footer-btn" href="https://ibm.seismic.com/apps/doccenter/861ea1fd-99e0-44d7-9135-85412e5c28d1/doc/%252Fdd3359e5f7-a856-a91b-7688-41024b2ac637%252FdfNTY4NmVhOWItY2RkNS04ZWY3LTZkNzItZTQwZjczMWUyMjk1%252CPT0%253D%252CQ3Jvc3MgQnJhbmQ%253D%252FdfNDRmODBlMzMtY2ViMC0zMDI1LTVhNDEtNzg2OTg4MWVmZDBl%252COthers%252FdfOTRiYmU4NTQtNWY4NC03Y2QyLWZjYWUtOGIxYmFmZjkyZThk%252CPT0%253D%252CUm91bmR1cCBvciBzdW1tYXJ5%252Flfe4447073-dca8-4869-9361-8f3c27412fbf/grid/" target="_blank" rel="noopener" style="color:#a56eff;border-color:#6929c4;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M28 4H10a2 2 0 0 0-2 2v4H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM4 28V12h18v16zm24-6h-4V10a2 2 0 0 0-2-2H10V6h18z"/></svg>
+        PTEG
+      </a>
+      <a class="footer-btn" href="https://partnerportal.ibm.com/v2/fr/learning-progress" target="_blank" rel="noopener" style="color:#42be65;border-color:#42be65;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M22 4a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm-1 4.27V30l-4-2-4 2V18.27a7.94 7.94 0 0 0 8 0zM4 6h10v2H4zm0 6h8v2H4zm0 6h6v2H4z"/></svg>
+        Badges IBM
+      </a>
+      <a class="footer-btn" href="./games.html" style="border-color:#3a2800;color:#f1c21b;">
+        <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor"><path d="M25 10h-3V7a2 2 0 0 0-2-2H12a2 2 0 0 0-2 2v3H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2zm-13-3h8v3h-8zm4 14a5 5 0 1 1 5-5 5 5 0 0 1-5 5zm0-8a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/></svg>
+        Games of IBM Bob
+      </a>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   DATA — 9 domaines Solutions IA IBM 2026
+   ═══════════════════════════════════════════════════════════ */
+const NODES = [
+  /* 01 — IBM Power 11 */
+  {
+    id: 'power11', angle: -90,
+    color: '#4589ff',
+    relay: { label: 'Power 11' },
+    satellite: { label: 'IBM Power 11', sublabel: 'IA sur infrastructure' },
+    eyebrow: 'Infrastructure IA',
+    desc: "L'IA sur IBM Power 11 accélère les workloads critiques en intégrant nativement l'inférence et l'analyse en temps réel. IBM Power11 est conçu pour les charges IA les plus exigeantes avec des accélérateurs IA (MMA) intégrés directement dans le processeur.",
+    value: "Jusqu'à 4× plus rapide pour les inférences IA que les générations précédentes. Idéal pour les charges IBM i, AIX et Linux nécessitant de l'IA embarquée on-premises.",
+    questions: ["Vos workloads IA nécessitent-ils une faible latence d'inférence ?", "Avez-vous des applications critiques sur IBM i ou AIX à moderniser avec l'IA ?", "Cherchez-vous à exécuter des modèles IA directement sur votre infrastructure on-premises ?", "Avez-vous des contraintes de souveraineté qui empêchent l'utilisation du cloud public pour l'IA ?"],
+    products: [
+      { name: 'IBM Power11 (S1022, S1024, S1014)', sub: 'Serveurs IA enterprise', desc: "Le processeur Power10/11 intègre des accélérateurs MMA (Matrix Math Accelerator) pour l'inférence IA directement dans le silicium — sans GPU externe. Les modèles S1022, S1024 et S1014 couvrent tous les besoins de PME aux grandes entreprises.", value: "Performance d'inférence IA de niveau GPU sur infrastructure on-premises existante.", differentiators: ['Accélérateurs MMA intégrés au processeur', 'Inférence IA sans GPU externe', 'Haute disponibilité native 99.9999%', 'Chiffrement mémoire transparente'], competitors: ['HPE ProLiant','Dell PowerEdge','Oracle SPARC','x86 Linux servers'] },
+      { name: 'IBM AIX', sub: 'IA & Analytics sur UNIX', desc: "IBM AIX est le système UNIX d'entreprise d'IBM, optimisé pour Power11. Les nouvelles capacités IA permettent d'exécuter des modèles d'inférence directement sur AIX sans migration vers le cloud.", value: "Exécutez vos modèles IA directement sur vos environnements AIX existants. Zéro migration, zéro risque.", differentiators: ['Accélérateurs MMA Power11', 'Inférence IA sans GPU externe', 'Sécurité LPAR de niveau militaire', 'Support IBM direct'], competitors: ['Oracle Solaris', 'HPE Itanium', 'x86 Linux UNIX-like'] },
+      { name: 'IBM i', sub: 'IA pour applications métier', desc: "IBM i sur Power11 intègre l'IA directement dans les applications métier critiques (ERP, finance, logistique) sans rupture applicative. Les API watsonx sont accessibles nativement depuis RPG et COBOL.", value: "Modernisez vos applications IBM i avec l'IA sans réécriture. Ajoutez la détection d'anomalies, la prédiction et l'automatisation à vos processus métier RPG/COBOL existants.", differentiators: ['Intégration IA native dans RPG et COBOL', 'API watsonx accessibles depuis IBM i', 'Accélération MMA pour l\'inférence', 'Zéro migration de base de données'], competitors: ['Migration vers SAP S/4HANA cloud', 'Azure pour IBM i', 'x86 modernisation'] },
+      { name: 'Red Hat OpenShift sur Power', sub: 'Conteneurs IA sur Power', desc: "Red Hat OpenShift déployé sur IBM Power11 offre une plateforme Kubernetes enterprise pour orchestrer les workloads IA conteneurisés sur infrastructure on-premises avec GPU Operator et pipelines MLOps.", value: "Déployez watsonx.ai et les pipelines IA sur votre infrastructure Power existante, avec la puissance des accélérateurs MMA et la flexibilité de Kubernetes.", differentiators: ['GPU Operator natif', 'Red Hat OpenShift AI intégré', 'Pipeline MLOps', 'Catalogue d\'opérateurs certifiés'], competitors: ['VMware Tanzu', 'Rancher SUSE', 'Canonical MicroK8s'] },
+    ]
+  },
+
+  /* 02 — IBM Fusion */
+  {
+    id: 'fusion', angle: -50,
+    color: '#08bdba',
+    relay: { label: 'Fusion' },
+    satellite: { label: 'IBM Fusion', sublabel: 'Données & IA unifiées' },
+    eyebrow: 'Infrastructure Données IA',
+    desc: "IBM Fusion (anciennement IBM Spectrum Fusion) unifie le stockage, les données et l'IA en une plateforme cohérente pour les environnements hybrides et multi-cloud. L'IA dans IBM Fusion automatise l'intégration et l'analyse des données pour des décisions plus rapides.",
+    value: "Réduit le temps de préparation des données IA de 60 %. Unifie les données structurées et non structurées pour alimenter directement les pipelines watsonx.",
+    questions: ["Vos données sont-elles éparpillées sur plusieurs silos ?", "Avez-vous du mal à alimenter vos modèles IA avec des données de qualité ?", "Cherchez-vous à unifier vos données on-premises et cloud pour l'IA ?"],
+    products: [
+      { name: 'IBM Fusion HCI', sub: 'Infrastructure convergée IA', desc: "IBM Fusion HCI est une infrastructure hyperconvergée conçue spécifiquement pour les workloads IA et analytiques. Elle combine calcul, stockage et réseau dans un système pré-validé qui déploie OpenShift et watsonx en quelques heures.", value: "Déployez watsonx en production en moins de 4 heures avec une infrastructure pré-validée. Élimine les risques d'intégration infrastructure.", differentiators: ['Déploiement watsonx en 4h', 'Infrastructure pré-validée IBM', 'Gestion unifiée calcul + stockage + IA', 'Support IBM de bout en bout'], competitors: ['Dell VxRail', 'Nutanix NCI', 'HPE GreenLake', 'Pure Storage FlashBlade'] },
+      { name: 'IBM Fusion Software', sub: 'Stockage software-defined', desc: "IBM Fusion Software fournit une couche de gestion de stockage software-defined qui unifie les données structurées et non structurées pour les pipelines IA watsonx.", value: "Accélérez l'alimentation de vos modèles IA avec des données unifiées. Réduisez la complexité de gestion du stockage avec une interface unique.", differentiators: ['Données unifiées pour IA', 'API S3 compatible', 'Tiering automatique', 'Chiffrement intégré'], competitors: ['NetApp ONTAP', 'Pure Storage', 'Dell PowerStore'] },
+      { name: 'IBM Storage Scale', sub: 'Stockage parallèle haute performance', desc: "IBM Storage Scale est le système de fichiers parallèle haute performance d'IBM pour les workloads IA et HPC. Il permet d'alimenter les GPU clusters avec des flux de données à très haute vitesse pour l'entraînement de modèles.", value: "Élimine les goulots d'étranglement I/O lors de l'entraînement de modèles IA. Les GPU restent occupés à 95% grâce au streaming de données continu.", differentiators: ['Throughput > 1 To/s pour entraînement IA', 'Accès parallèle depuis milliers de GPU', 'Tiering intelligent vers object storage', 'Support GPFS enterprise'], competitors: ['Lustre', 'BeeGFS', 'VAST Data', 'WekaIO'] },
+      { name: 'watsonx.data', sub: 'Lakehouse IA ouvert', desc: "watsonx.data est le lakehouse de données IA d'IBM basé sur Apache Iceberg. Il permet d'interroger les données où elles se trouvent (cloud, on-premises) avec un moteur SQL unifié, réduisant les coûts de stockage et accélérant les pipelines IA.", value: "Réduisez les coûts de stockage data de 50% en éliminant les silos. Alimentez watsonx.ai avec toutes vos données sans déplacement grâce aux requêtes fédérées.", differentiators: ['Apache Iceberg open standard', 'Requêtes fédérées multi-cloud', 'Moteurs multiples (Presto, Spark, Db2)', 'Catalogue de métadonnées unifié'], competitors: ['Databricks Unity Catalog', 'Snowflake', 'Amazon S3 + Athena', 'Azure Delta Lake'] },
+    ]
+  },
+
+  /* 03 — Cyberrésilience */
+  {
+    id: 'storage_cyber', angle: -10,
+    color: '#fa4d56',
+    relay: { label: 'Storage' },
+    satellite: { label: 'Cyberrésilience', sublabel: 'IA & Sécurité données' },
+    eyebrow: 'Cyberrésilience IA',
+    desc: "L'IA dans le stockage IBM renforce la cyber résilience en détectant rapidement les anomalies et en protégeant les données critiques contre les attaques. IBM FlashSystem et IBM Storage Defender utilisent l'IA pour détecter les ransomwares en temps réel.",
+    value: "Détection des ransomwares en moins de 60 secondes grâce à l'IA. Réduit le RTO de 90 % avec la récupération automatisée.",
+    questions: ["Avez-vous déjà subi une attaque ransomware ?", "Votre infrastructure de stockage peut-elle détecter les anomalies en temps réel ?", "Quel est votre RTO actuel en cas d'attaque ?", "Avez-vous des copies immuables de vos données critiques ?"],
+    products: [
+      { name: 'IBM FlashSystem (9500/9200/7300)', sub: 'Stockage NVMe All-Flash entreprise', desc: "IBM FlashSystem est la gamme de stockage all-flash NVMe d'IBM, avec IA intégrée pour détecter les ransomwares en temps réel via le moteur IBM Cyber Vault. Chaque contrôleur intègre un accélérateur IA dédié à l'analyse comportementale des patterns I/O.", value: "Détectez les ransomwares en <60 secondes sur vos données de production. Performance de 15M IOPS avec latence <70μs pour les workloads IA.", differentiators: ['IA de détection ransomware intégrée', 'Snapshots Safeguarded Copy immuables', 'Performance 15M IOPS / 70μs latence', 'Chiffrement AES-256 transparent'], competitors: ['NetApp AFF', 'Pure Storage FlashArray', 'Dell PowerStore', 'HPE Alletra'] },
+      { name: 'IBM Storage Defender', sub: 'Détection IA des menaces', desc: "IBM Storage Defender utilise l'IA pour surveiller en continu les données et détecter les comportements anormaux caractéristiques d'une attaque ransomware. Il orchestre la récupération automatique depuis des copies Safeguarded immuables.", value: "Réduisez le risque de corruption des données IA et métier. L'IA de Storage Defender analyse des millions d'événements/seconde pour détecter les ransomwares avant qu'ils n'impactent l'ensemble du SI.", differentiators: ['Détection IA en <60 secondes', 'Récupération automatisée depuis snapshots immuables', 'Intégration native FlashSystem', 'Tableau de bord cyber résilience unifié'], competitors: ['Cohesity DataProtect', 'Rubrik', 'Veeam avec WORM', 'Zerto'] },
+      { name: 'IBM Storage Insights Pro', sub: 'AIOps pour le stockage', desc: "IBM Storage Insights Pro est la plateforme AIOps pour la gestion des performances de stockage. Elle utilise l'IA pour prédire les pannes, optimiser les performances et prévenir les incidents avant qu'ils n'impactent les workloads IA.", value: "Prévenez 85 % des incidents de stockage grâce à l'IA prédictive. Optimisez les performances des workloads IA avec des recommandations automatiques.", differentiators: ['Prédiction de pannes IA 72h à l\'avance', 'Recommandations de tiering automatiques', 'Visibilité unifiée multi-vendor', 'Analyse prédictive de capacité'], competitors: ['NetApp ActiveIQ', 'Pure1', 'HPE InfoSight', 'Dell CloudIQ'] },
+      { name: 'IBM Safeguarded Copy', sub: 'Copies immuables anti-ransomware', desc: "IBM Safeguarded Copy crée des copies immuables et isolées des données critiques sur FlashSystem. Ces copies ne peuvent pas être chiffrées ou supprimées par des attaques ransomware, garantissant une récupération propre.", value: "Garantissez la récupérabilité de vos données même après une attaque ransomware sophistiquée. RPO quasi-nul avec des copies toutes les 30 minutes.", differentiators: ['Copies immuables non modifiables', 'Isolation logique du plan de contrôle', 'Récupération en minutes', 'Compatible compliance DORA/NIS2'], competitors: ['NetApp SnapVault', 'Pure Storage SafeMode', 'Cohesity Snapshots', 'Veeam immutable backup'] },
+    ]
+  },
+
+  /* 04 — IBM watsonx */
+  {
+    id: 'watsonx', angle: 50,
+    color: '#f1c21b',
+    relay: { label: 'watsonx' },
+    satellite: { label: 'IBM watsonx', sublabel: 'Créer · Entraîner · Déployer' },
+    eyebrow: 'Plateforme IA Enterprise',
+    desc: "watsonx est la plateforme IA et data d'IBM, conçue pour les entreprises qui souhaitent une IA responsable, transparente et contrôlée. Elle permet de créer, entraîner et déployer des modèles de manière fiable, sécurisée et gouvernée.",
+    value: "Déployez des modèles IA en production 3× plus vite. Accédez à plus de 100 modèles de fondation avec gouvernance intégrée. Réduisez les coûts de développement IA de 40%.",
+    questions: ["Cherchez-vous à créer vos propres modèles IA avec vos données métier ?", "Avez-vous besoin d'une IA gouvernée et explicable pour votre conformité ?", "Souhaitez-vous accéder à des modèles de fondation open source avec un support IBM ?", "Avez-vous des cas d'usage IA spécifiques à votre secteur ?"],
+    products: [
+      { name: 'watsonx.ai', sub: 'Studio IA & modèles de fondation', desc: "watsonx.ai est le studio IA d'IBM pour entraîner, valider, ajuster et déployer des modèles IA et de fondation. Il donne accès aux modèles IBM Granite ainsi qu'aux principaux modèles open source (Llama, Mistral, Mixtral) dans un environnement gouverné et sécurisé.", value: "Développez des applications IA génératives avec vos données d'entreprise sans sacrifier la gouvernance. Ajustez des modèles Granite sur vos données métier.", differentiators: ['Modèles IBM Granite (open source, transparents)', 'Fine-tuning sur données métier', 'Registre de modèles et versionning', 'Déploiement one-click sur cloud hybride'], competitors: ['Azure OpenAI Studio', 'AWS SageMaker', 'Google Vertex AI', 'Databricks MLflow'] },
+      { name: 'IBM Granite (LLM)', sub: 'Modèles de fondation open source IBM', desc: "IBM Granite est la famille de modèles de langage de fondation open source d'IBM, entraînés sur des données d'entreprise documentées et transparentes. Disponibles en plusieurs tailles (3B à 34B paramètres) pour différents cas d'usage : code, NLP, finance, chimie.", value: "Des modèles IA entreprise dont vous connaissez les données d'entraînement. Granite bat les concurrents de même taille sur les tâches enterprise grâce à sa spécialisation.", differentiators: ['100% transparent sur les données d\'entraînement', 'Apache 2.0 — vraiment open source', 'Optimisé pour les tâches enterprise', 'Spécialisations : code, finance, science, NLP'], competitors: ['Llama 3 (Meta)', 'Mistral', 'GPT-4o Mini', 'Gemma (Google)'] },
+      { name: 'watsonx.data', sub: 'Lakehouse IA ouvert', desc: "watsonx.data est le lakehouse de données IA d'IBM basé sur Apache Iceberg. Il permet d'interroger les données où elles se trouvent avec un moteur SQL unifié, réduisant les coûts de stockage et accélérant les pipelines IA.", value: "Réduisez les coûts de stockage data de 50% en éliminant les silos. Alimentez watsonx.ai avec toutes vos données sans déplacement grâce aux requêtes fédérées.", differentiators: ['Apache Iceberg open standard', 'Requêtes fédérées multi-cloud', 'Moteurs multiples (Presto, Spark, Db2)', 'Catalogue de métadonnées unifié'], competitors: ['Databricks Unity Catalog', 'Snowflake', 'Amazon S3 + Athena', 'Azure Delta Lake'] },
+      { name: 'watsonx.governance', sub: 'IA responsable & conformité AI Act', desc: "watsonx.governance est la plateforme de gouvernance de l'IA d'IBM. Elle surveille en continu les modèles IA en production pour détecter les biais, la dérive et les risques de conformité — pour tous les modèles, y compris ceux de tiers (Azure OpenAI, AWS Bedrock).", value: "Répondez aux exigences du règlement IA européen (AI Act) avec une gouvernance automatisée. Détectez les biais et dérives en temps réel. Générez automatiquement les rapports de conformité.", differentiators: ['Gouvernance multi-modèles (IBM + tiers)', 'Détection de biais et dérive en temps réel', 'Rapports de conformité AI Act automatisés', 'Tableau de bord risques IA pour dirigeants'], competitors: ['Azure AI Content Safety', 'AWS Responsible AI', 'Fiddler AI', 'Arthur AI'] },
+    ]
+  },
+
+  /* 05 — IBM Bob */
+  {
+    id: 'ibm_bob', angle: 110,
+    color: '#42be65',
+    relay: { label: 'IBM Bob' },
+    satellite: { label: 'IBM Bob', sublabel: 'Programmeur IA en binôme' },
+    eyebrow: 'Développement IA Assisté',
+    desc: "IBM Bob est le programmeur IA en binôme d'IBM, avec des capacités agentiques avancées pour tout le cycle de développement logiciel. Bob accélère le codage, la modernisation d'applications et la génération de scripts — en Python, YAML, Java, RPG, COBOL et PL/SQL.",
+    value: "Réduisez le time-to-code de semaines en heures. IBM Bob génère, explique et corrige le code directement dans l'IDE, propose des agents SDLC de bout en bout.",
+    questions: ["Vos développeurs passent-ils trop de temps sur du code répétitif ?", "Avez-vous des applications legacy (RPG, COBOL) à moderniser avec l'IA ?", "Cherchez-vous un assistant IA de codage intégré à votre IDE ?", "Avez-vous besoin d'une IA de codage conforme à votre politique de sécurité ?"],
+    products: [
+      { name: 'IBM Bob IDE Plugin', sub: 'Assistance codage en temps réel', desc: "IBM Bob IDE est le plugin d'assistance à la programmation IA qui s'intègre dans VS Code, IntelliJ, Eclipse et les IDEs IBM i. Il propose de la complétion de code, la génération de fonctions entières, l'explication de code legacy et la détection de vulnérabilités en temps réel.", value: "Augmentez la productivité des développeurs de 40%. Générez des tests unitaires, documentez le code legacy RPG/COBOL et détectez les secrets exposés directement dans l'IDE.", differentiators: ['Support natif IBM i (RPG, COBOL, CL)', 'Packages Premium IBM Z et Java modernisation', 'Détection secrets et CVE intégrée', 'Modèle Granite optimisé pour le code enterprise'], competitors: ['GitHub Copilot', 'Amazon Q Developer', 'Cursor', 'Tabnine'] },
+      { name: 'IBM Bob Agent', sub: 'SDLC agentique bout-en-bout', desc: "IBM Bob en mode Agent peut concevoir, coder, tester et déployer des solutions complètes de manière autonome. Il orchestre l'ensemble du cycle SDLC — de l'analyse des besoins à la mise en production — en s'appuyant sur watsonx.ai.", value: "De la spécification au déploiement en une seule session. IBM Bob Agent génère l'architecture, le code, les tests, la documentation et les pipelines CI/CD automatiquement.", differentiators: ['Orchestration SDLC complète (design → deploy)', 'Génération de pipelines CI/CD automatique', 'Intégration native GitHub, GitLab, IBM DevSecOps', 'Multi-langages : Python, Java, RPG, COBOL, YAML'], competitors: ['GitHub Copilot Workspace', 'Devin', 'Cursor Agent', 'Claude Code'] },
+      { name: 'IBM Bob Desktop', sub: 'IA locale & souveraine', desc: "IBM Bob Desktop est la version standalone d'IBM Bob qui s'exécute entièrement en local sur le poste du développeur, sans connexion cloud requise. Il embarque un modèle Granite optimisé pour fonctionner sur CPU/GPU local.", value: "Développez avec l'IA même en environnement isolé (air-gap, réseau sensible). Le code source ne quitte jamais la machine.", differentiators: ['100% local — zéro transmission de code vers le cloud', 'Modèle Granite embarqué optimisé CPU/GPU', 'Mode air-gap certifié pour environnements sensibles', 'Synchronisation optionnelle avec IBM Bob cloud'], competitors: ['Continue.dev (local)', 'Ollama + Copilot-like', 'LM Studio', 'Jan.ai'] },
+      { name: 'IBM Bob Bazaar', sub: 'Marketplace de skills & extensions', desc: "IBM Bob Bazaar est la marketplace officielle IBM d'extensions, de skills et de templates pour IBM Bob. Les équipes peuvent y publier, partager et réutiliser des skills personnalisés, des templates de prompt et des agents préconstruits.", value: "Capitalisez sur les développements IA de vos équipes. Le Bazaar permet de partager les skills Bob créés par une équipe avec toute l'organisation.", differentiators: ['Marketplace IBM certifiée avec validation sécurité', 'Skills partagés entre équipes et organisations', 'Templates préconstruits pour IBM i, Z, SAP, Salesforce', 'Monétisation possible des extensions tierces'], competitors: ['GitHub Marketplace', 'VS Code Extension Marketplace', 'JetBrains Plugin Marketplace', 'Cursor Directory'] },
+    ]
+  },
+
+  /* 06 — Agentic / Orchestrate */
+  {
+    id: 'orchestrate', angle: 170,
+    color: '#ff832b',
+    relay: { label: 'Agentic' },
+    satellite: { label: 'Agentic – Orchestrate', sublabel: 'watsonx.Orchestrate' },
+    eyebrow: 'IA Agentique & Automatisation',
+    desc: "L'IA agentique avec watsonx.Orchestrate automatise les tâches métier en toute autonomie, en s'adaptant aux besoins de l'utilisateur. Les agents IA peuvent raisonner, planifier et agir en chaîne pour accomplir des objectifs complexes sans intervention humaine constante.",
+    value: "Automatisez jusqu'à 70 % des tâches répétitives de vos équipes. Les agents IA watsonx.Orchestrate s'intègrent aux systèmes existants (SAP, Salesforce, ServiceNow).",
+    questions: ["Vos équipes passent-elles du temps sur des tâches répétitives et manuelles ?", "Cherchez-vous à créer des assistants IA métier sans coder ?", "Avez-vous besoin d'intégrer l'IA avec SAP, Salesforce ou ServiceNow ?", "Souhaitez-vous des agents IA capables de raisonner et d'agir de manière autonome ?"],
+    products: [
+      { name: 'watsonx.Orchestrate', sub: 'Agents IA & automation métier', desc: "watsonx.Orchestrate permet de créer, déployer et gérer des agents IA qui automatisent les processus métier complexes. Les agents peuvent accéder aux outils d'entreprise, raisonner sur les données et exécuter des actions en toute autonomie avec supervision humaine configurable.", value: "Créez des agents IA métier en quelques heures sans expertise en programmation. Intégrez-les aux 100+ connecteurs prédéfinis (SAP, Salesforce, ServiceNow, Gmail, Slack).", differentiators: ['100+ connecteurs prédéfinis', 'Création d\'agents en langage naturel', 'Supervision humaine configurable (HITL)', 'Multi-agents orchestration native'], competitors: ['Microsoft Copilot Studio', 'Salesforce Agentforce', 'ServiceNow AI Agents', 'Automation Anywhere'] },
+      { name: 'watsonx Assistant', sub: 'Assistants conversationnels IA', desc: "watsonx Assistant est la plateforme IBM pour créer des assistants virtuels et chatbots IA de niveau entreprise. Il intègre des LLM pour comprendre le langage naturel et s'intègre aux systèmes métier (CRM, ERP, bases de connaissances).", value: "Réduisez le volume de tickets support de 40 % et améliorez la satisfaction client avec des assistants IA disponibles 24/7. Déployez en multicanal (web, Teams, Slack, téléphonie).", differentiators: ['NLU enterprise de niveau bancaire', 'Intégration native ServiceNow, Salesforce, SAP', 'Déploiement multicanal unifié', 'Analytiques de conversations en temps réel'], competitors: ['Microsoft Copilot Studio', 'Google Dialogflow CX', 'Amazon Lex', 'Nuance'] },
+      { name: 'IBM App Connect', sub: 'Intégration d\'applications IA', desc: "IBM App Connect est la plateforme d'intégration d'applications et d'API qui connecte les applications métier aux agents IA watsonx.Orchestrate. Elle offre 200+ connecteurs préconstruits et un moteur de mapping de données intelligent.", value: "Connectez n'importe quelle application à vos agents IA en quelques heures avec des connecteurs préconstruits. Élimine le codage d'intégrations personnalisées.", differentiators: ['200+ connecteurs applicatifs préconstruits', 'Mapping de données assisté par IA', 'API management intégré', 'On-cloud, on-premises ou hybride'], competitors: ['MuleSoft (Salesforce)', 'Dell Boomi', 'Azure Integration Services', 'SAP Integration Suite'] },
+      { name: 'IBM MQ', sub: 'Messagerie enterprise & streaming', desc: "IBM MQ est la solution de messagerie d'entreprise de référence pour connecter les applications critiques aux pipelines IA. Il garantit la livraison des messages avec un fiabilité de 99.999% et s'intègre nativement à watsonx via le pont MQ-Kafka.", value: "Alimentez vos agents IA et pipelines watsonx avec des flux de données fiables depuis vos applications legacy et mainframe — sans rupture et sans perte de messages.", differentiators: ['Garantie de livraison des messages', 'Pont natif IBM MQ ↔ Kafka pour IA', 'Support mainframe (z/OS) natif', 'Chiffrement TLS et authentification forte'], competitors: ['RabbitMQ', 'ActiveMQ', 'Azure Service Bus', 'Amazon SQS'] },
+    ]
+  },
+
+  /* 07 — Governance IA */
+  {
+    id: 'governance', angle: 230,
+    color: '#a56eff',
+    relay: { label: 'Governance' },
+    satellite: { label: 'Governance IA', sublabel: 'watsonx.governance' },
+    eyebrow: 'Gouvernance & Conformité IA',
+    desc: "watsonx.governance garantit une utilisation fiable, transparente et conforme des modèles d'intelligence artificielle. Face au règlement européen AI Act (applicable 2026), watsonx.governance fournit les outils de conformité, d'audit et de contrôle pour l'ensemble du cycle de vie de l'IA.",
+    value: "Répondez aux exigences de l'AI Act européen avec une plateforme de gouvernance dédiée. Surveillez tous vos modèles IA (IBM et tiers) en temps réel.",
+    questions: ["Êtes-vous soumis au règlement européen AI Act ?", "Avez-vous une visibilité sur tous les modèles IA en production dans votre entreprise ?", "Pouvez-vous expliquer les décisions prises par vos modèles IA ?", "Votre entreprise utilise-t-elle des modèles IA de tiers (ChatGPT, Azure OpenAI) sans contrôle ?"],
+    products: [
+      { name: 'watsonx.governance', sub: 'Plateforme de gouvernance IA', desc: "watsonx.governance surveille en continu tous les modèles IA en production — IBM et tiers — pour détecter les biais, la dérive des modèles et les risques de conformité. Il génère automatiquement les rapports d'audit requis par l'AI Act.", value: "Répondez aux exigences du règlement européen AI Act. Évitez des amendes pouvant atteindre 35M€ ou 7% du CA mondial avec une gouvernance automatisée.", differentiators: ['Gouvernance de tous modèles IA (IBM + tiers)', 'Détection de biais et dérive en temps réel', 'Rapports de conformité AI Act automatisés', 'Tableau de bord risques IA pour le COMEX'], competitors: ['OneTrust AI Governance', 'KPMG Trusted AI', 'Fiddler AI', 'Arthur AI'] },
+      { name: 'IBM OpenPages', sub: 'GRC & risques IA', desc: "IBM OpenPages est la plateforme de Governance, Risk & Compliance (GRC) d'IBM. Elle s'intègre à watsonx.governance pour fournir une vue unifiée des risques IA dans le contexte plus large des risques d'entreprise.", value: "Intégrez les risques IA dans votre framework GRC existant. OpenPages + watsonx.governance offre une visibilité complète des risques IA à la direction.", differentiators: ['Intégration native watsonx.governance', 'Workflows de validation et d\'escalade', 'Tableaux de bord risques pour le COMEX', 'Modèles de risques IA prédéfinis'], competitors: ['ServiceNow GRC', 'MetricStream', 'RSA Archer', 'LogicGate'] },
+      { name: 'IBM AI Fairness 360', sub: 'Détection des biais IA', desc: "IBM AI Fairness 360 est la boîte à outils open source d'IBM pour mesurer et atténuer les biais dans les modèles d'apprentissage automatique. Elle intègre 70+ métriques d'équité et 11 algorithmes de débiaisage.", value: "Détectez et corrigez les biais dans vos modèles IA avant leur déploiement en production. Conformité proactive avec l'AI Act sur les systèmes à haut risque.", differentiators: ['70+ métriques de biais documentées', '11 algorithmes de débiaisage', 'Open source Apache 2.0', 'Intégration native watsonx.governance'], competitors: ['Fairlearn (Microsoft)', 'What-If Tool (Google)', 'Aequitas', 'AI Explainability 360'] },
+      { name: 'IBM Databand', sub: 'Observabilité des pipelines de données', desc: "IBM Databand surveille les pipelines de données qui alimentent les modèles IA, détectant automatiquement les anomalies, les dérives de données et les incidents qualité qui pourraient corrompre les modèles en production.", value: "Garantissez la qualité des données qui alimentent vos modèles IA. Détectez les dérives de données avant qu'elles n'impactent les prédictions des modèles en production.", differentiators: ['Monitoring pipelines IA en temps réel', 'Détection automatique des dérives de données', 'Alertes et remédiation automatisées', 'Compatible avec tous les frameworks ML'], competitors: ['Monte Carlo Data', 'Bigeye', 'Soda Core', 'Great Expectations'] },
+    ]
+  },
+
+  /* 08 — Sécurité / Guardium */
+  {
+    id: 'securite', angle: 290,
+    color: '#ee5396',
+    relay: { label: 'Sécurité' },
+    satellite: { label: 'Sécurité des données', sublabel: 'IBM Guardium' },
+    eyebrow: 'Sécurité des Données IA',
+    desc: "L'IA dans IBM Guardium anticipe les risques en détectant automatiquement les comportements suspects et les violations de données. IBM Guardium utilise l'IA pour protéger les données sensibles qui alimentent les modèles IA — garantissant que les données d'entraînement et d'inférence sont sécurisées et conformes (RGPD, PCI-DSS, HIPAA).",
+    value: "Détectez les violations de données en temps réel avec une précision IA 10× supérieure aux règles statiques. Protégez les pipelines IA des injections malveillantes.",
+    questions: ["Vos données sensibles alimentent-elles des modèles IA sans contrôle de sécurité ?", "Êtes-vous en conformité RGPD pour l'utilisation des données personnelles dans l'IA ?", "Pouvez-vous détecter si vos données d'entraînement IA ont été altérées ?", "Des fournisseurs externes ont-ils accès à vos données IA sensibles ?"],
+    products: [
+      { name: 'IBM Guardium Data Security Center', sub: 'Protection unifiée des données IA', desc: "IBM Guardium Data Security Center est la plateforme unifiée de sécurité des données d'IBM. Elle surveille, classe et protège toutes les données d'entreprise — y compris celles utilisées pour entraîner et inférer des modèles IA — avec une IA de détection des menaces intégrée.", value: "Obtenez une visibilité complète sur toutes vos données IA sensibles en moins de 24h. Détectez automatiquement les accès non autorisés aux données d'entraînement.", differentiators: ['Découverte et classification IA automatique', 'Surveillance temps réel des accès données IA', 'Protection contre l\'empoisonnement de modèles', 'Conformité RGPD/AI Act intégrée'], competitors: ['Imperva Data Security', 'Varonis', 'Informatica AXON', 'Collibra'] },
+      { name: 'IBM Guardium Data Protection', sub: 'Audit et contrôle des accès', desc: "IBM Guardium Data Protection surveille en temps réel tous les accès aux bases de données, fichiers et services cloud qui contiennent des données utilisées par l'IA. Il bloque les accès non autorisés et génère des pistes d'audit complètes.", value: "Conformité RGPD et PCI-DSS sans impact sur les performances. Bloquez les accès non autorisés aux données IA en temps réel avec des règles comportementales.", differentiators: ['Monitoring en temps réel sans agent (STAP)', 'Blocage des accès non autorisés', 'Pistes d\'audit complètes pour audit', 'Support 60+ SGBD (Db2, Oracle, SQL Server, PostgreSQL)'], competitors: ['Imperva SecureSphere', 'Oracle Audit Vault', 'Privacera', 'BigID'] },
+      { name: 'IBM Guardium Quantum Safe', sub: 'Cryptographie post-quantique', desc: "IBM Guardium Quantum Safe prépare les entreprises à la menace quantique sur leurs données chiffrées. Il identifie tous les algorithmes cryptographiques vulnérables dans le SI et orchestre la migration vers des algorithmes post-quantiques NIST-approuvés.", value: "Protégez vos données IA contre la menace 'harvest now, decrypt later' des ordinateurs quantiques. IBM est le seul fournisseur avec une offre complète de cryptographie post-quantique.", differentiators: ['Discovery automatique des algorithmes vulnérables', 'Migration orchestrée vers post-quantique', 'Algorithmes NIST FIPS 203/204/205 (Kyber, Dilithium)', 'Seul fournisseur avec IBM Z post-quantique natif'], competitors: ['Thales CPL', 'Entrust', 'PQShield', 'Crypto4A'] },
+      { name: 'IBM Guardium Key Lifecycle Manager', sub: 'Gestion des clés de chiffrement', desc: "IBM Guardium Key Lifecycle Manager (GKLM) centralise la gestion du cycle de vie des clés de chiffrement pour toutes les données IA — au repos, en transit et en cours de traitement. Il supporte les HSM, l'IBM Z et les environnements multi-cloud.", value: "Centralisez la gestion de toutes vos clés de chiffrement IA avec un auditabilité complète. Réduisez les risques de perte ou de fuite de clés avec une rotation automatisée.", differentiators: ['Support KMIP standard pour interopérabilité', 'Intégration IBM Z et HSM natifs', 'Rotation automatique des clés', 'Piste d\'audit complète pour conformité'], competitors: ['Thales CipherTrust', 'HashiCorp Vault', 'AWS KMS', 'Azure Key Vault'] },
+    ]
+  },
+
+  /* 09 — IBM Confluent / Event Streaming */
+  {
+    id: 'confluent', angle: 350,
+    color: '#78a9ff',
+    relay: { label: 'Confluent' },
+    satellite: { label: 'IBM Confluent', sublabel: 'Event Streaming & IA' },
+    eyebrow: 'Streaming & IA Temps Réel',
+    desc: "IBM Confluent est la plateforme de streaming d'événements en temps réel (Apache Kafka enterprise) qui alimente les pipelines IA avec des données fraîches et continues. Elle relie les systèmes legacy IBM (MQ, mainframe) aux applications IA modernes via des flux d'événements haute performance.",
+    value: "Alimentez vos modèles IA avec des données en temps réel plutôt qu'en batch. Réduisez la latence des décisions IA de minutes à millisecondes.",
+    questions: ["Vos modèles IA travaillent-ils sur des données en batch plutôt qu'en temps réel ?", "Avez-vous des systèmes IBM MQ ou mainframe à connecter à vos pipelines IA ?", "Cherchez-vous à construire des architectures orientées événements pour l'IA ?", "Vos décisions IA nécessitent-elles une latence inférieure à la seconde ?"],
+    products: [
+      { name: 'Confluent Platform (Kafka enterprise)', sub: 'Streaming enterprise certifié IBM', desc: "Confluent Platform est la distribution Kafka enterprise de référence, avec Schema Registry, RBAC, connecteurs certifiés et support SLA. En partenariat stratégique avec IBM, elle alimente les pipelines IA watsonx avec des flux de données temps réel depuis toutes les sources d'entreprise.", value: "Backbone de streaming universel pour l'IA : ingérez des données temps réel depuis ERP, CRM, IoT et mainframe directement dans watsonx.ai.", differentiators: ['Partenariat stratégique certifié IBM', 'Schema Registry pour qualité données IA', 'RBAC et chiffrement enterprise natifs', 'Connecteurs certifiés pour IBM MQ, Db2, z/OS'], competitors: ['Amazon MSK', 'Azure Event Hubs', 'Google Pub/Sub', 'Red Hat AMQ Streams'] },
+      { name: 'IBM Event Automation', sub: 'Détection d\'événements IA', desc: "IBM Event Automation permet de détecter des patterns d'événements complexes dans les flux Kafka et de déclencher des actions IA automatisées. Il transforme les événements bruts en opportunités business exploitables par les agents watsonx.Orchestrate.", value: "Transformez vos flux d'événements en déclencheurs d'actions IA. Détectez les opportunités business et les menaces en millisecondes avec le traitement d'événements complexes.", differentiators: ['CEP (Complex Event Processing) IA-assisté', 'No-code pour règles métier', 'Intégration native watsonx.Orchestrate', 'Visualisation temps réel des événements'], competitors: ['Azure Stream Analytics', 'AWS EventBridge', 'Esper CEP', 'Flink SQL'] },
+      { name: 'IBM MQ → Kafka Bridge', sub: 'Migration legacy vers streaming IA', desc: "Le pont IBM MQ / Confluent Kafka permet aux entreprises de connecter leurs systèmes de messagerie legacy IBM MQ aux pipelines IA modernes sans rupture. Les messages MQ sont traduits en événements Kafka en temps réel.", value: "Modernisez vos flux de données IA sans réécriture applicative. Réutilisez vos investissements IBM MQ pour alimenter directement vos modèles watsonx.ai — zéro migration.", differentiators: ['Pont MQ natif certifié IBM', 'Zéro réécriture applicative', 'Latence MQ → Kafka < 100ms', 'Continuité de service garantie 99.999%'], competitors: ['Tibco EMS', 'Solace PubSub+', 'ActiveMQ Artemis', 'HiveMQ'] },
+      { name: 'Red Hat AMQ Streams', sub: 'Kafka sur OpenShift', desc: "Red Hat AMQ Streams est la distribution Kafka certifiée Red Hat pour OpenShift. Il permet de déployer et opérer des clusters Kafka enterprise directement sur Red Hat OpenShift avec un opérateur Kubernetes dédié (Strimzi).", value: "Kafka enterprise managé sur votre OpenShift existant. Pas de plateforme séparée — votre équipe OpenShift gère Kafka comme n'importe quel workload conteneurisé.", differentiators: ['Opérateur Strimzi certifié Red Hat', 'Intégration native OpenShift (RBAC, NetworkPolicy)', 'Support Red Hat enterprise', 'Mirror Maker 2 pour geo-réplication'], competitors: ['Confluent Platform', 'Amazon MSK', 'Bitnami Kafka', 'Apache Kafka vanilla'] },
+    ]
+  }
+];
+
+/* ═══════════════════════════════════════════════════════════
+   HUB DATA — watsonx Platform
+   ═══════════════════════════════════════════════════════════ */
+const HUB = {
+  label: 'IA — Stratégie IBM',
+  eyebrow: 'Hub Central',
+  desc: "IBM positionne l'IA comme le moteur de transformation de toutes ses lignes de produits. Chaque domaine — infrastructure, données, sécurité, gouvernance, automatisation — intègre l'IA nativement pour offrir une valeur augmentée.",
+  value: "IBM est le seul fournisseur offrant une stratégie IA complète couvrant l'infrastructure (Power11), les données (Fusion/watsonx.data), la plateforme IA (watsonx.ai), la gouvernance (watsonx.governance), la sécurité (Guardium), l'agentic (Orchestrate) et la cyberrésilience (Storage Defender).",
+  questions: ["Avez-vous une stratégie IA globale pour votre entreprise ?", "Cherchez-vous à aller au-delà des expérimentations IA vers une IA en production ?", "Avez-vous besoin d'une IA gouvernée et conforme au règlement européen ?", "Votre infrastructure actuelle est-elle prête pour les workloads IA ?"],
+  products: [
+    { name: 'watsonx.ai', sub: 'Studio & modèles de fondation', desc: 'Entraîner, valider, ajuster et déployer des modèles IA.', value: 'Accès aux modèles IBM Granite + 100 modèles open source.', differentiators: ['Modèles Granite transparents', 'Fine-tuning métier', 'MLOps intégré'], competitors: ['Azure OpenAI', 'AWS SageMaker', 'Google Vertex AI'] },
+    { name: 'watsonx.data', sub: 'Lakehouse IA ouvert', desc: 'Données unifiées pour alimenter les modèles IA.', value: 'Réduisez les coûts de stockage data de 50%.', differentiators: ['Apache Iceberg', 'Requêtes fédérées', 'Multi-moteurs'], competitors: ['Snowflake', 'Databricks', 'BigQuery'] },
+    { name: 'watsonx.governance', sub: 'IA responsable & AI Act', desc: 'Gouvernance de tous les modèles IA en production.', value: 'Conformité AI Act avec rapports automatisés.', differentiators: ['Multi-modèles IBM + tiers', 'Détection biais temps réel', 'AI Act ready'], competitors: ['OneTrust AI', 'Fiddler AI', 'Arthur AI'] },
+  ]
+};
+
+/* ═══════════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════════ */
+let selectedId = null;
+const svg = document.getElementById('map-svg');
+const sidebar = document.getElementById('sidebar-inner');
+
+/* ═══════════════════════════════════════════════════════════
+   HELPERS
+   ═══════════════════════════════════════════════════════════ */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function polar(cx, cy, r, angleDeg) {
+  const a = (angleDeg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER SVG
+   ═══════════════════════════════════════════════════════════ */
+function render() {
+  const W = svg.clientWidth || 700;
+  const H = svg.clientHeight || 580;
+  const cx = W * 0.5;
+  const cy = H * 0.5;
+  const R_HUB = Math.min(W, H) * 0.1;
+  const R_RELAY = Math.min(W, H) * 0.065;
+  const R_SAT = Math.min(W, H) * 0.19;
+  const R_CONN = Math.min(W, H) * 0.31;
+  const R_PILL_W = 76; const R_PILL_H = 34;
+  const R_WX = Math.min(W, H) * 0.26;
+
+  let html = '';
+
+  // watsonx orbit ring
+  html += `<circle class="wx-band${selectedId==='_hub'?' active':''}" cx="${cx}" cy="${cy}" r="${R_WX}"/>`;
+  html += `<circle class="wx-ring${selectedId==='_hub'?' active':''}" cx="${cx}" cy="${cy}" r="${R_WX}" id="wx-ring"/>`;
+  // arc text
+  const textR = R_WX;
+  const textId = `wxArc${Date.now()}`;
+  const arcLen = 2 * Math.PI * textR;
+  html += `<defs><path id="${textId}" d="M ${cx-textR},${cy} a ${textR},${textR} 0 1,1 0.01,0" fill="none"/></defs>`;
+  html += `<text class="wx-arc-text${selectedId==='_hub'?' active':''}"><textPath href="#${textId}" startOffset="5%">watsonx Platform — Plateforme IA Enterprise IBM — watsonx Platform — Plateforme IA Enterprise IBM —</textPath></text>`;
+  html += `<circle class="wx-hit" cx="${cx}" cy="${cy}" r="${R_WX}" stroke-width="20" id="wx-hit"/>`;
+
+  // connection lines & relay nodes
+  NODES.forEach((n, i) => {
+    const relayPos = polar(cx, cy, R_SAT, n.angle);
+    const satPos = polar(cx, cy, R_CONN, n.angle);
+    const isActive = selectedId === n.id;
+    const isDimmed = selectedId !== null && selectedId !== '_hub' && !isActive;
+    const lineLen = Math.hypot(satPos.x - cx, satPos.y - cy);
+
+    html += `<line class="conn-line${isActive?' active':isDimmed?' dimmed':''} anim" x1="${cx}" y1="${cy}" x2="${satPos.x}" y2="${satPos.y}" stroke="${n.color}" style="--ll:${lineLen}"/>`;
+    html += `<g class="relay-node${isActive?' active':isDimmed?' dimmed':''}" data-id="${n.id}" id="relay-${n.id}">
+      <circle class="relay-circle" cx="${relayPos.x}" cy="${relayPos.y}" r="${R_RELAY}" fill="${n.color}"/>
+      <text class="relay-label" x="${relayPos.x}" y="${relayPos.y}">${esc(n.relay.label)}</text>
+    </g>`;
+    html += `<g class="sat-node${isActive?' active':isDimmed?' dimmed':''}" data-id="${n.id}" id="sat-${n.id}">
+      <rect class="sat-pill" x="${satPos.x - R_PILL_W/2}" y="${satPos.y - R_PILL_H/2}" width="${R_PILL_W}" height="${R_PILL_H}" rx="4"/>
+      <text class="sat-label" x="${satPos.x}" y="${satPos.y - 5}">${esc(n.satellite.label)}</text>
+      <text class="sat-sublabel" x="${satPos.x}" y="${satPos.y + 10}">${esc(n.satellite.sublabel)}</text>
+    </g>`;
+  });
+
+  // hub
+  html += `<g class="relay-node${selectedId==='_hub'?' active':''}" id="hub-node">
+    <circle class="hub-circle" cx="${cx}" cy="${cy}" r="${R_HUB}"/>
+    <text class="hub-text-main" x="${cx}" y="${cy - 8}">IA</text>
+    <text class="hub-text-sub" x="${cx}" y="${cy + 12}">Strategy</text>
+  </g>`;
+
+  svg.innerHTML = html;
+  bindSvgEvents();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EVENTS
+   ═══════════════════════════════════════════════════════════ */
+function bindSvgEvents() {
+  NODES.forEach(n => {
+    ['relay-' + n.id, 'sat-' + n.id].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => onNodeClick(n.id));
+    });
+  });
+  const hub = document.getElementById('hub-node');
+  if (hub) hub.addEventListener('click', () => onNodeClick('_hub'));
+  const wxRing = document.getElementById('wx-ring');
+  if (wxRing) wxRing.addEventListener('click', () => onNodeClick('_hub'));
+  const wxHit = document.getElementById('wx-hit');
+  if (wxHit) wxHit.addEventListener('click', () => onNodeClick('_hub'));
+}
+
+function onNodeClick(id) {
+  if (selectedId === id) {
+    selectedId = null;
+    renderSidebarEmpty();
+  } else {
+    selectedId = id;
+    if (id === '_hub') renderSidebarHub();
+    else renderSidebarNode(id);
+  }
+  render();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR RENDERING
+   ═══════════════════════════════════════════════════════════ */
+function renderSidebarEmpty() {
+  document.getElementById('sidebar-title-text').textContent = 'Solutions IA IBM';
+  sidebar.innerHTML = `<div class="sidebar-empty"><p>Cliquez sur un nœud pour afficher les produits IBM détaillés.</p><p class="empty-hint">Hub central ou domaine satellite</p></div>`;
+}
+
+function renderSidebarHub() {
+  document.getElementById('sidebar-title-text').textContent = 'Hub IA — watsonx Platform';
+  const h = HUB;
+  let html = `<p class="sb-eyebrow">${esc(h.eyebrow)}</p>
+    <p class="sb-name"><strong>IA — Stratégie IBM</strong></p>
+    <p class="sb-subtitle">watsonx Platform — Plateforme IA Enterprise</p>
+    <p class="sb-section-label">Description</p>
+    <p class="sb-desc">${esc(h.desc)}</p>
+    <p class="sb-section-label">Valeur client</p>
+    <div class="sb-value">${esc(h.value)}</div>
+    <p class="sb-section-label">Questions de découverte</p>
+    <div class="sb-questions">`;
+  h.questions.forEach(q => {
+    html += `<div class="sb-question-item"><span class="sb-q-icon">?</span><span>${esc(q)}</span></div>`;
+  });
+  html += `</div><p class="sb-section-label">Produits clés watsonx</p>`;
+  h.products.forEach(p => {
+    html += renderProductCard(p, '#ee5396');
+  });
+  sidebar.innerHTML = html;
+}
+
+function renderSidebarNode(id) {
+  const n = NODES.find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('sidebar-title-text').textContent = n.satellite.label;
+  let html = `<p class="sb-eyebrow">${esc(n.eyebrow)}</p>
+    <p class="sb-name"><strong>${esc(n.satellite.label)}</strong></p>
+    <p class="sb-subtitle">${esc(n.satellite.sublabel)}</p>
+    <p class="sb-section-label">Description</p>
+    <p class="sb-desc">${esc(n.desc)}</p>
+    <p class="sb-section-label">Valeur client</p>
+    <div class="sb-value">${esc(n.value)}</div>
+    <p class="sb-section-label">Questions de découverte</p>
+    <div class="sb-questions">`;
+  n.questions.forEach(q => {
+    html += `<div class="sb-question-item"><span class="sb-q-icon">?</span><span>${esc(q)}</span></div>`;
+  });
+  html += `</div><p class="sb-section-label">Produits IBM — Détail complet</p>`;
+  n.products.forEach(p => {
+    html += renderProductCard(p, n.color);
+  });
+  sidebar.innerHTML = html;
+  // bind expand
+  sidebar.querySelectorAll('.sb-product-card-header').forEach(h => {
+    h.addEventListener('click', () => {
+      const card = h.closest('.sb-product-card');
+      const body = card.querySelector('.sb-product-card-body');
+      const expanded = body.style.display !== 'none';
+      body.style.display = expanded ? 'none' : 'block';
+    });
+  });
+}
+
+function renderProductCard(p, color) {
+  return `<div class="sb-product-card" style="border-left-color:${color}">
+    <div class="sb-product-card-header">
+      <div class="sb-product-card-dot" style="background:${color}"></div>
+      <div>
+        <div class="sb-product-card-name">${esc(p.name)}</div>
+        <div class="sb-product-card-sub">${esc(p.sub)}</div>
+      </div>
+    </div>
+    <div class="sb-product-card-body">
+      <p class="sb-product-desc">${esc(p.desc)}</p>
+      <div class="sb-product-value">${esc(p.value)}</div>
+      ${p.differentiators && p.differentiators.length ? `
+        <p class="sb-diff-label">Différenciateurs</p>
+        <div class="sb-diff-list">${p.differentiators.map(d=>`<div class="sb-diff-item">◆ ${esc(d)}</div>`).join('')}</div>
+      ` : ''}
+      ${p.competitors && p.competitors.length ? `
+        <p class="sb-competitor-label">Vs concurrents</p>
+        <div class="sb-competitor-list">${p.competitors.map(c=>`<span class="sb-competitor-chip">${esc(c)}</span>`).join('')}</div>
+      ` : ''}
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THEME TOGGLE
+   ═══════════════════════════════════════════════════════════ */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const app = document.getElementById('app');
+  app.dataset.theme = app.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+/* ═══════════════════════════════════════════════════════════
+   CLOSE BUTTON
+   ═══════════════════════════════════════════════════════════ */
+document.getElementById('close-btn').addEventListener('click', () => {
+  selectedId = null;
+  renderSidebarEmpty();
+  render();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════ */
+render();
+let rt;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 80); });
+
+// Open first node by default after a short delay
+setTimeout(() => { onNodeClick('watsonx'); }, 200);
+</script>
+</body>
+</html>
