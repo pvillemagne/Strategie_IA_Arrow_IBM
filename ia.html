@@ -183,7 +183,8 @@
   .sb-pcd-comp-chip { font-size: 10px; padding: 2px 6px; background: var(--cds-layer-01); border: 1px solid var(--cds-border-subtle-01); color: var(--cds-text-secondary); }
 
   /* ── Hub CSS unifié (shell + footer) ── */
-  .shell { height: 48px; background: #161616; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #393939; position: sticky; top: 0; z-index: 100; }
+  .shell { height: 48px; background: #161616; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #393939; flex-shrink: 0; }
+  #footer { flex-shrink: 0; }
   .shell-brand { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
   .shell-logo { display: flex; align-items: center; gap: 8px; }
   .shell-ibm { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
