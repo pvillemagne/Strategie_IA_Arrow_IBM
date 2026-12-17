@@ -3,282 +3,2165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src data: https://img.youtube.com https://i.ytimg.com; connect-src https://fonts.googleapis.com https://fonts.gstatic.com; frame-ancestors 'none'">
 <title>Games of IBM Bob — Saison 1 — Arrow ECS France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+/* ═══════════════════════════════════════════════════════════════════════════
+   GAMES OF IBM BOB — Feuille de style principale
+   Thème : Dark Fantasy épique, inspiré de Game of Thrones × IBM
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ─── Variables ──────────────────────────────────────────────────────────── */
 :root {
-  --bg:          #07070e;
-  --surface:     #0e0e1a;
-  --surface2:    #14142a;
-  --border:      rgba(201,168,76,0.2);
-  --border-h:    rgba(201,168,76,0.5);
-  --gold:        #c9a84c;
-  --gold-light:  #e8d070;
-  --gold-glow:   rgba(201,168,76,0.15);
-  --ibm-blue:    #4589ff;
-  --text:        #e8e4d9;
-  --text-muted:  #9b9080;
-  --mono:        'IBM Plex Sans', system-ui, sans-serif;
-  --title:       'Cinzel', Georgia, serif;
-  --body:        'Crimson Text', Georgia, serif;
+    /* Couleurs principales */
+    --color-bg:          #07070e;
+    --color-surface:     #0e0e1a;
+    --color-surface-2:   #14142a;
+    --color-surface-3:   #1a1a30;
+    --color-border:      rgba(201, 168, 76, 0.2);
+    --color-border-hover:rgba(201, 168, 76, 0.5);
+
+    /* Or / Doré IBM Bob */
+    --color-gold:        #c9a84c;
+    --color-gold-light:  #e8d070;
+    --color-gold-dark:   #9a7a2e;
+    --color-gold-glow:   rgba(201, 168, 76, 0.15);
+
+    /* Bleu IBM */
+    --color-ibm:         #0062ff;
+    --color-ibm-light:   #4589ff;
+    --color-ibm-dark:    #001d6c;
+
+    /* Rouge sang */
+    --color-crimson:     #8b1a1a;
+    --color-crimson-light:#c0392b;
+
+    /* Texte */
+    --color-text:        #e8e4d9;
+    --color-text-muted:  #9b9080;
+    --color-text-dim:    #5a5248;
+
+    /* Typographies */
+    --font-title:        'Cinzel', 'Georgia', serif;
+    --font-body:         'Crimson Text', 'Georgia', serif;
+    --font-ui:           'Inter', system-ui, sans-serif;
+
+    /* Espacements */
+    --space-xs:  0.25rem;
+    --space-sm:  0.5rem;
+    --space-md:  1rem;
+    --space-lg:  1.5rem;
+    --space-xl:  2.5rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+
+    /* Arrondis */
+    --radius-sm:  4px;
+    --radius-md:  8px;
+    --radius-lg:  12px;
+
+    /* Transitions */
+    --transition: 0.25s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Largeurs */
+    --max-width:      1200px;
+    --max-width-wide: 1440px;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:var(--gold);text-decoration:none}
-a:hover{color:var(--gold-light)}
 
-/* ── Shell bar ── */
-.shell{height:48px;background:#0a0a14;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:200}
-.shell-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase}
-.shell-sep{width:1px;height:16px;background:var(--border)}
-.shell-nav{display:flex;gap:6px}
-.shell-nav a{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);padding:0 10px;height:28px;display:inline-flex;align-items:center;border:1px solid transparent;text-decoration:none;transition:all 0.15s}
-.shell-nav a:hover{color:var(--gold);border-color:var(--border)}
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+a { color: var(--color-gold); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--color-gold-light); }
+img { max-width: 100%; height: auto; display: block; }
+button { cursor: pointer; border: none; background: none; }
 
-/* ── Hero ── */
-.hero{background:linear-gradient(180deg,#07070e 0%,#0d0a1a 40%,#07070e 100%);padding:60px 24px 48px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,168,76,0.08) 0%,transparent 70%);pointer-events:none}
-.logos-row{display:flex;align-items:center;justify-content:center;gap:32px;margin-bottom:40px;flex-wrap:wrap}
-.logo-divider{width:1px;height:48px;background:var(--border)}
-.logo-img{height:60px;width:auto;object-fit:contain;opacity:0.9}
-.season-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);border:1px solid var(--border);padding:4px 16px;margin-bottom:24px;background:var(--gold-glow)}
-.hero-title{font-family:var(--title);font-weight:900;line-height:1.05;margin-bottom:16px}
-.hero-title .games{display:block;font-size:clamp(48px,8vw,96px);color:var(--gold);text-shadow:0 0 40px rgba(201,168,76,0.5),0 0 80px rgba(201,168,76,0.2);letter-spacing:0.1em}
-.hero-title .of{display:block;font-size:clamp(18px,3vw,28px);color:var(--text-muted);font-weight:400;font-style:italic;letter-spacing:0.2em;margin:4px 0}
-.hero-title .ibmbob{display:block;font-size:clamp(32px,6vw,72px);color:#fff;text-shadow:0 0 30px rgba(69,137,255,0.6),0 0 60px rgba(69,137,255,0.3);letter-spacing:0.08em}
-.hero-tagline{font-family:var(--body);font-size:clamp(16px,2.5vw,22px);color:var(--text-muted);font-style:italic;margin-bottom:12px}
-.hero-sub{font-size:15px;color:var(--text-muted);max-width:520px;margin:0 auto 32px}
-.hero-divider{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto}
+/* ─── Utilitaires ────────────────────────────────────────────────────────── */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-lg); }
+.container--wide { max-width: var(--max-width-wide); margin: 0 auto; padding: 0 var(--space-lg); }
+.text-left { text-align: left; }
 
-/* ── Section ── */
-.section{max-width:1200px;margin:0 auto;padding:48px 24px}
-.section-header{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.section-title{font-family:var(--title);font-size:28px;font-weight:700;color:var(--gold)}
-.section-count{font-family:var(--mono);font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em}
+/* ═══════════════════════════════════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════════════════════════════════ */
+.site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(7, 7, 14, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    transition: all var(--transition);
+}
+.header-inner {
+    max-width: var(--max-width-wide);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+.site-header--compact .header-inner { height: 60px; }
 
-/* ── Episode cards ── */
-.episodes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
-.ep-card{background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:border-color 0.2s,transform 0.2s}
-.ep-card:hover{border-color:var(--border-h);transform:translateY(-2px)}
-.ep-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:#000}
-.ep-thumb img{width:100%;height:100%;object-fit:cover;opacity:0.8;transition:opacity 0.2s}
-.ep-card:hover .ep-thumb img{opacity:1}
-.ep-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.9);opacity:0;transition:opacity 0.2s;background:rgba(0,0,0,0.3)}
-.ep-card:hover .ep-play{opacity:1}
-.ep-badge{position:absolute;top:8px;left:8px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;background:rgba(7,7,14,0.88);color:var(--gold);padding:3px 8px;border:1px solid var(--border)}
-.ep-duration{position:absolute;bottom:8px;right:8px;font-family:var(--mono);font-size:10px;background:rgba(0,0,0,0.75);color:#fff;padding:2px 6px}
-.ep-info{padding:16px}
-.ep-house{font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
-.ep-title{font-family:var(--title);font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.3}
-.ep-desc{font-size:14px;color:var(--text-muted);line-height:1.5;margin-bottom:14px}
-.ep-btn{font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;padding:7px 16px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;transition:all 0.15s}
-.ep-btn:hover{background:var(--gold);color:#07070e}
+/* Logos */
+.logos-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-shrink: 0;
+}
+.logo-slot {
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+.logo-img { height: 48px; width: auto; object-fit: contain; }
+/* Logo IBM Distributor légèrement plus grand car il contient plus de texte */
+.logo-img--ibm { height: 56px; }
+.logo-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--color-border);
+    flex-shrink: 0;
+}
 
-/* ── Modal lecteur ── */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-overlay.open{display:flex}
-.modal-box{background:var(--surface);border:1px solid var(--border);max-width:900px;width:100%;position:relative}
-.modal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
-.modal-title{font-family:var(--title);font-size:16px;color:var(--gold)}
-.modal-close{font-family:var(--mono);font-size:18px;color:var(--text-muted);cursor:pointer;background:none;border:none;padding:4px 8px;line-height:1}
-.modal-close:hover{color:#fff}
-.modal-player{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-.modal-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+/* ── Logos dans le hero ───────────────────────────────────────────────────── */
+.hero-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1.25rem 2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(8px);
+    width: fit-content;
+}
+.hero-logo-img        { height: 56px; width: auto; object-fit: contain; filter: brightness(1.1); }
+.hero-logo-img--ibm   { height: 68px; }
+.hero-logo-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(201,168,76,0.4);
+    flex-shrink: 0;
+}
+.logo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid var(--color-gold-dark);
+    border-radius: var(--radius-sm);
+}
+.logo-placeholder-text {
+    font-family: var(--font-title);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--color-gold);
+    font-weight: 600;
+    white-space: nowrap;
+}
 
-/* ── Footer ── */
-.page-footer{border-top:1px solid var(--border);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--surface)}
-.footer-left{font-family:var(--mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}
-.footer-left strong{color:var(--text);font-weight:500}
-.footer-links{display:flex;gap:8px;flex-wrap:wrap}
-.footer-link{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:all 0.15s}
-.footer-link:hover{color:#fff;border-color:var(--border-h)}
-.footer-link.ia{border-color:rgba(69,137,255,0.3);color:#78a9ff}.footer-link.ia:hover{background:rgba(69,137,255,0.15);border-color:#4589ff}
-.footer-link.hub{border-color:rgba(238,0,0,0.3);color:#ff8080}.footer-link.hub:hover{background:rgba(238,0,0,0.15);border-color:#ee0000}
-.footer-link.obs{border-color:rgba(61,219,217,0.3);color:#3ddbd9}.footer-link.obs:hover{background:rgba(0,167,164,0.2)}
-.footer-link.synergies{border-color:var(--border);color:var(--text-muted)}.footer-link.synergies:hover{background:var(--surface2)}
-.footer-link.contact{border-color:rgba(69,137,255,0.3);color:#78a9ff}.footer-link.contact:hover{background:rgba(15,98,254,0.2);border-color:#0f62fe}
-.footer-link.pteg{border-color:rgba(165,110,255,0.3);color:#a56eff}.footer-link.pteg:hover{background:rgba(105,41,196,0.2);border-color:#8a3ffc}
-.footer-link.badges{border-color:rgba(66,190,101,0.3);color:#42be65}.footer-link.badges:hover{background:rgba(8,122,51,0.2);border-color:#42be65}
+/* Navigation */
+.main-nav { display: flex; align-items: center; gap: var(--space-xs); }
+.nav-link {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    border: 1px solid transparent;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--color-gold);
+    border-color: var(--color-border);
+    background: var(--color-gold-glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════════════════════ */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px var(--space-lg) var(--space-3xl);
+    overflow: hidden;
+    text-align: center;
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #07070e 0%, #0d0d1f 50%, #07070e 100%);
+}
+/* Image hero principale — fond de scène */
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;   /* cadrage sur la partie haute (titre + dragon) */
+    opacity: 0.35;                 /* suffisamment sombre pour lire le texte dessus */
+    filter: saturate(0.8) brightness(0.7);
+    pointer-events: none;
+}
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        /* dégradé vertical pour assombrir le bas et garantir la lisibilité du texte */
+        linear-gradient(180deg,
+            rgba(7,7,14,0.4) 0%,
+            rgba(7,7,14,0.1) 30%,
+            rgba(7,7,14,0.5) 70%,
+            rgba(7,7,14,0.95) 100%),
+        /* grille subtile */
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(201,168,76,0.012) 2px, rgba(201,168,76,0.012) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(201,168,76,0.012) 2px, rgba(201,168,76,0.012) 4px);
+}
+.particles-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--color-gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particle-float 8s infinite;
+}
+@keyframes particle-float {
+    0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+/* Badge Saison 1 */
+.hero-season-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-bottom: var(--space-xl);
+}
+.season-flame { font-size: 0.9rem; }
+
+/* Tagline sous le titre principal */
+.hero-tagline {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-md);
+    position: relative;
+}
+.hero-tagline::before,
+.hero-tagline::after {
+    content: '—';
+    display: inline-block;
+    margin: 0 0.5em;
+    opacity: 0.4;
+}
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1;
+    margin-bottom: var(--space-xl);
+}
+.hero-title-games {
+    font-family: var(--font-title);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--color-text);
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+}
+.hero-title-of {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.5em;
+    color: var(--color-text-muted);
+    padding: 4px 0;
+}
+.hero-title-ibmbob {
+    font-family: var(--font-title);
+    font-size: clamp(2rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold-light), var(--color-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(201,168,76,0.4));
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    margin-bottom: var(--space-xl);
+}
+.hero-actions { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; }
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: var(--space-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--color-text-dim);
+}
+.scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1px solid var(--color-text-dim);
+    border-bottom: 1px solid var(--color-text-dim);
+    transform: rotate(45deg);
+    animation: scroll-bounce 2s ease-in-out infinite;
+}
+@keyframes scroll-bounce {
+    0%, 100% { transform: rotate(45deg) translateY(-3px); opacity: 0.3; }
+    50%       { transform: rotate(45deg) translateY(3px);  opacity: 0.8; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOUTONS
+═══════════════════════════════════════════════════════════════════════════ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+.btn-large { padding: 1rem 2rem; font-size: 0.8rem; }
+.btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+    color: #07070e;
+    border-color: var(--color-gold);
+    font-weight: 700;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+    color: #07070e;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--color-gold);
+    border-color: var(--color-gold-dark);
+}
+.btn-secondary:hover {
+    background: var(--color-gold-glow);
+    border-color: var(--color-gold);
+    color: var(--color-gold-light);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--color-text-muted);
+    border-color: rgba(255,255,255,0.1);
+}
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--color-text);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.btn-download {
+    background: linear-gradient(135deg, var(--color-ibm-dark), var(--color-ibm));
+    color: #fff;
+    border-color: var(--color-ibm);
+    font-weight: 600;
+    padding: 0.9rem 1.8rem;
+    font-size: 0.8rem;
+}
+.btn-download:hover {
+    background: linear-gradient(135deg, var(--color-ibm), var(--color-ibm-light));
+    box-shadow: 0 4px 20px rgba(0,98,255,0.4);
+    transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════════════════════════════════════ */
+.stats-bar {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-xl) var(--space-lg);
+}
+.stats-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-number {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    line-height: 1;
+}
+.stat-label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+}
+.stat-sep {
+    width: 1px;
+    height: 48px;
+    background: var(--color-border);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTIONS GÉNÉRIQUES
+═══════════════════════════════════════════════════════════════════════════ */
+.section { padding: var(--space-3xl) var(--space-lg); }
+.section-header { text-align: center; margin-bottom: var(--space-2xl); }
+.section-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--color-gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+}
+.section-title.text-left { justify-content: flex-start; }
+.section-title-deco { font-size: 1.2em; opacity: 0.6; }
+.section-subtitle {
+    margin-top: var(--space-sm);
+    font-size: 1.0625rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+.section-cta { text-align: center; margin-top: var(--space-2xl); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VIDEO CARDS — Grille
+═══════════════════════════════════════════════════════════════════════════ */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+}
+
+.video-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+.video-card:hover {
+    border-color: var(--color-gold-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px var(--color-gold-dark);
+}
+
+.card-thumbnail {
+    position: relative;
+    aspect-ratio: 16/7;
+    overflow: hidden;
+    background: var(--color-surface-3);
+    flex-shrink: 0;
+}
+.card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    transition: transform var(--transition-slow);
+}
+.video-card:hover .card-thumbnail img { transform: scale(1.05); }
+.card-thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface-3));
+}
+.card-thumbnail-placeholder .placeholder-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.card-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0);
+    transition: background var(--transition);
+}
+.video-card:hover .card-play-overlay { background: rgba(0,0,0,0.4); }
+.card-play-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all var(--transition);
+}
+.video-card:hover .card-play-btn { opacity: 1; transform: scale(1); }
+.card-play-btn svg { width: 22px; height: 22px; fill: #07070e; margin-left: 3px; }
+
+.card-duration-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+
+.card-body {
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    flex: 1;
+}
+.card-category {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-ibm-light);
+    font-weight: 600;
+}
+.card-title {
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.card-description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+}
+.card-stats {
+    display: flex;
+    gap: var(--space-md);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--color-text-dim);
+}
+.card-stats span { display: flex; align-items: center; gap: 4px; }
+.card-stats svg { width: 12px; height: 12px; }
+.card-download-btn {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    color: var(--color-gold);
+    padding: 4px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    background: transparent;
+}
+.card-download-btn:hover {
+    background: var(--color-gold-glow);
+    border-color: var(--color-gold-dark);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CATEGORIES GRID
+═══════════════════════════════════════════════════════════════════════════ */
+.categories-section { background: var(--color-surface); }
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-md);
+}
+.category-card {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+.category-card:hover {
+    border-color: var(--color-gold-dark);
+    background: var(--color-gold-glow);
+    transform: translateY(-2px);
+}
+.category-icon { font-size: 2.5rem; line-height: 1; }
+.category-name {
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    text-transform: uppercase;
+}
+.category-count {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--color-text-dim);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════════════════════════════════════════ */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3xl);
+    align-items: start;
+}
+.about-lead {
+    font-size: 1.15rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+    line-height: 1.8;
+}
+.about-features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+}
+.feature-item {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+}
+.feature-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.feature-item strong { display: block; font-family: var(--font-title); font-size: 0.85rem; color: var(--color-gold); letter-spacing: 0.08em; }
+.feature-item p { font-size: 0.9rem; color: var(--color-text-muted); margin-top: 2px; }
+
+.about-crest { display: flex; align-items: center; justify-content: center; }
+.crest-svg { width: 180px; height: 216px; opacity: 0.7; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOADING / ÉTATS VIDES
+═══════════════════════════════════════════════════════════════════════════ */
+.loading-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-3xl);
+    color: var(--color-text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+}
+.loading-state--player { padding: var(--space-2xl); aspect-ratio: 16/9; }
+.loading-state--small { padding: var(--space-xl); }
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+.loading-spinner--small { width: 24px; height: 24px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-3xl);
+    color: var(--color-text-muted);
+}
+.empty-icon { font-size: 4rem; margin-bottom: var(--space-md); }
+.empty-state h3 { font-family: var(--font-title); color: var(--color-gold); margin-bottom: var(--space-sm); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAGE HERO (pages internes)
+═══════════════════════════════════════════════════════════════════════════ */
+.page-hero {
+    padding: 110px var(--space-lg) var(--space-2xl);
+    background:
+        radial-gradient(ellipse 60% 80% at 50% 100%, rgba(201,168,76,0.05) 0%, transparent 70%),
+        var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+.page-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--color-gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.page-title-deco { margin-right: var(--space-md); opacity: 0.7; }
+.page-subtitle {
+    margin-top: var(--space-sm);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CATALOGUE FILTERS
+═══════════════════════════════════════════════════════════════════════════ */
+.catalogue-filters-bar {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-md) var(--space-lg);
+    position: sticky;
+    top: 60px;
+    z-index: 100;
+}
+.filters-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+.filter-group--right { margin-left: auto; }
+.filter-label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+.filter-select, .filter-input {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color var(--transition);
+}
+.filter-select:focus, .filter-input:focus { border-color: var(--color-gold-dark); }
+.filter-select option { background: var(--color-surface-2); }
+.search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.search-icon {
+    position: absolute;
+    left: 10px;
+    width: 15px;
+    height: 15px;
+    color: var(--color-text-dim);
+    pointer-events: none;
+}
+.filter-input { padding-left: 32px; min-width: 220px; }
+.results-count {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+.catalogue-section { padding: var(--space-2xl) var(--space-lg); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BREADCRUMB
+═══════════════════════════════════════════════════════════════════════════ */
+.breadcrumb-bar {
+    padding: var(--space-sm) var(--space-lg);
+    padding-top: calc(60px + var(--space-sm));
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+.breadcrumb {
+    max-width: var(--max-width-wide);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+.breadcrumb a { color: var(--color-text-muted); }
+.breadcrumb a:hover { color: var(--color-gold); }
+.bc-sep { opacity: 0.4; }
+.bc-current { color: var(--color-text); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LECTEUR VIDÉO
+═══════════════════════════════════════════════════════════════════════════ */
+.player-section { padding: var(--space-xl) var(--space-lg) var(--space-3xl); }
+.player-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-xl);
+    align-items: start;
+}
+.video-wrapper {
+    background: #000;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+.video-wrapper video {
+    width: 100%;
+    display: block;
+}
+
+.video-meta {
+    padding: var(--space-lg) 0;
+}
+.video-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+.video-badges { display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap; }
+.badge {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+.badge--category { background: rgba(0,98,255,0.15); color: var(--color-ibm-light); border: 1px solid rgba(0,98,255,0.3); }
+.badge--duration  { background: var(--color-gold-glow); color: var(--color-gold); border: 1px solid var(--color-border); }
+
+.video-counters { display: flex; gap: var(--space-md); }
+.counter-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+}
+.counter-item svg { width: 14px; height: 14px; }
+
+.video-title-player {
+    font-family: var(--font-title);
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.3;
+    margin-bottom: var(--space-md);
+}
+.video-description-player {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+.video-tags { display: flex; gap: var(--space-xs); flex-wrap: wrap; margin-top: var(--space-md); }
+.tag {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--color-surface-3);
+    color: var(--color-text-dim);
+    border: 1px solid var(--color-border);
+}
+
+.download-cta {
+    background: linear-gradient(135deg, var(--color-surface), var(--color-surface-2));
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-ibm);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin-top: var(--space-lg);
+}
+.download-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+}
+.download-cta-text h3 {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+.download-cta-text p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+/* Sidebar */
+.sidebar-title {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+.sidebar-videos { display: flex; flex-direction: column; gap: var(--space-sm); }
+.sidebar-card {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition);
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+.sidebar-card:hover {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+.sidebar-thumb {
+    width: 100px;
+    aspect-ratio: 16/9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--color-surface-3);
+}
+.sidebar-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sidebar-info { flex: 1; min-width: 0; }
+.sidebar-title-text {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+.sidebar-dur {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    color: var(--color-text-dim);
+    margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODALE TÉLÉCHARGEMENT
+═══════════════════════════════════════════════════════════════════════════ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    backdrop-filter: blur(4px);
+    animation: fade-in 0.2s ease;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-gold-dark);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--space-2xl);
+    position: relative;
+    animation: modal-slide-up 0.3s ease;
+}
+@keyframes modal-slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    border: 1px solid var(--color-border);
+}
+.modal-close:hover { background: var(--color-crimson); color: #fff; border-color: var(--color-crimson); }
+
+.modal-header { text-align: center; margin-bottom: var(--space-xl); }
+.modal-crown { font-size: 2.5rem; margin-bottom: var(--space-sm); }
+.modal-title {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--color-gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+}
+.modal-subtitle { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.6; }
+.modal-subtitle strong { color: var(--color-text); }
+
+/* Formulaire */
+.download-form { display: flex; flex-direction: column; gap: var(--space-md); }
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group label {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+}
+.required { color: var(--color-gold); }
+.form-group input, .form-group select {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color var(--transition);
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--color-gold-dark); }
+.form-group input::placeholder { color: var(--color-text-dim); }
+.form-group input.error, .form-group select.error { border-color: var(--color-crimson-light); }
+.form-group select option { background: var(--color-surface-2); }
+
+.form-group--checkbox { flex-direction: row; gap: 0; }
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    cursor: pointer;
+}
+.checkbox-label input[type="checkbox"] { display: none; }
+.checkbox-custom {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-surface-2);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+}
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+    content: '✓';
+    font-size: 11px;
+    color: #07070e;
+    font-weight: 900;
+}
+.checkbox-text { font-family: var(--font-ui); font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.5; }
+
+.form-error {
+    background: rgba(139,26,26,0.15);
+    border: 1px solid var(--color-crimson);
+    color: #e57373;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+}
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+.spinner-small {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+/* Succès */
+.modal-success { text-align: center; padding: var(--space-lg) 0; }
+.success-icon { font-size: 4rem; margin-bottom: var(--space-lg); }
+.modal-success h2 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--color-gold);
+    margin-bottom: var(--space-md);
+}
+.success-desc { color: var(--color-text-muted); margin-bottom: var(--space-xl); line-height: 1.7; }
+.success-note {
+    margin-top: var(--space-md);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BADGES MAISONS — 5 maisons confirmées Saison 1
+═══════════════════════════════════════════════════════════════════════════ */
+.badge--house-watsonx    { background: rgba(124,92,216,0.15); color: #a78bfa;  border: 1px solid rgba(124,92,216,0.35); }
+.badge--house-orchestrate{ background: rgba(0,98,255,0.15);   color: #4589ff;  border: 1px solid rgba(0,98,255,0.35); }
+.badge--house-mainframe  { background: rgba(0,160,122,0.15);  color: #34d399;  border: 1px solid rgba(0,160,122,0.35); }
+.badge--house-ibmbob     { background: rgba(201,168,76,0.12); color: #e8d070;  border: 1px solid rgba(201,168,76,0.35); }
+.badge--house-dev        { background: rgba(227,76,38,0.15);  color: #f87171;  border: 1px solid rgba(227,76,38,0.35); }
+
+.badge--spinoff      { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.4); }
+.badge--house-maximo { background: rgba(180,83,9,0.15);   color: #fbbf24; border: 1px solid rgba(180,83,9,0.4); }
+.badge--house-cobol  { background: rgba(29,78,216,0.15);  color: #60a5fa; border: 1px solid rgba(29,78,216,0.4); }
+.badge--house-api          { background: rgba(8,145,178,0.15);  color: #22d3ee; border: 1px solid rgba(8,145,178,0.4); }
+.badge--house-souverainete  { background: rgba(190,24,93,0.15);  color: #f472b6; border: 1px solid rgba(190,24,93,0.4); }
+.badge--house-cybersecurite { background: rgba(220,38,38,0.15);  color: #f87171; border: 1px solid rgba(220,38,38,0.4); }
+.badge--house-planning      { background: rgba(13,148,136,0.15); color: #2dd4bf; border: 1px solid rgba(13,148,136,0.4); }
+
+/* Badge numéro d'épisode (coin sup. gauche de la thumbnail) */
+.ep-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(201,168,76,0.9);
+    color: #07070e;
+    font-family: var(--font-title);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+}
+.ep-badge--spinoff {
+    background: rgba(139,92,246,0.9);
+    color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GRILLE DES ROYAUMES — Section narrative
+═══════════════════════════════════════════════════════════════════════════ */
+.houses-section { background: var(--color-surface); }
+
+.houses-counter {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: var(--color-gold);
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.houses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-md);
+}
+
+/* ─── Carte de Maison — commune ─────────────────────────────────────────── */
+.house-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+}
+.house-card-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-lg) var(--space-md);
+    gap: var(--space-sm);
+    flex: 1;
+}
+
+/* ─── Maison RÉVÉLÉE ────────────────────────────────────────────────────── */
+.house-card--revealed {
+    background: var(--color-surface-2);
+    border: 1px solid var(--house-border, var(--color-border));
+    box-shadow: 0 0 0 1px transparent, inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.house-card--revealed:hover {
+    border-color: var(--house-border, var(--color-gold-dark));
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.5),
+        0 0 20px var(--house-color, rgba(201,168,76,0.1));
+}
+.house-banner-top {
+    width: 100%;
+    padding: var(--space-md) 0 var(--space-sm);
+    margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) 0;
+    width: calc(100% + 2 * var(--space-md));
+}
+.house-icon { font-size: 2.8rem; line-height: 1; display: block; }
+.house-name {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--house-border, var(--color-gold));
+}
+.house-motto {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    flex: 1;
+}
+.house-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+}
+.house-ep-count {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    color: var(--color-text-dim);
+}
+.house-watch-link {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--house-border, var(--color-gold));
+    font-weight: 600;
+}
+.house-card--revealed:hover .house-watch-link { text-decoration: underline; }
+
+/* ─── Maison SCELLÉE ────────────────────────────────────────────────────── */
+.house-card--sealed {
+    background: var(--color-surface-2);
+    border: 1px solid rgba(255,255,255,0.05);
+    opacity: 0.6;
+}
+.house-card--sealed:hover { opacity: 0.8; }
+.house-sealed-icon {
+    font-size: 2.2rem;
+    animation: sealed-pulse 3s ease-in-out infinite;
+}
+@keyframes sealed-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50%       { opacity: 0.7; transform: scale(1.05); }
+}
+.house-sealed-label {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+.house-sealed-motto {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--color-text-dim);
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════════════════════ */
+.site-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-2xl) var(--space-lg);
+    margin-top: auto;
+}
+.footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-xl);
+}
+.footer-brand { display: flex; flex-direction: column; gap: 4px; }
+.footer-title {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--color-gold);
+    letter-spacing: 0.1em;
+}
+.footer-tagline {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--color-text-dim);
+    letter-spacing: 0.08em;
+}
+.footer-links {
+    display: flex;
+    gap: var(--space-lg);
+    justify-content: center;
+}
+.footer-links a {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+.footer-links a:hover { color: var(--color-gold); }
+.footer-legal {
+    text-align: right;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--color-text-dim);
+    line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .player-layout { grid-template-columns: 1fr; }
+    .player-sidebar { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-sm); }
+    .sidebar-title { grid-column: 1 / -1; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-crest { display: none; }
+}
+
+@media (max-width: 768px) {
+    .header-inner { flex-direction: column; height: auto; padding: var(--space-sm) var(--space-md); gap: var(--space-sm); }
+    .hero { min-height: auto; padding-top: 140px; }
+    .stats-inner { gap: var(--space-lg); }
+    .stat-sep { display: none; }
+    .video-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; text-align: center; }
+    .footer-legal { text-align: center; }
+    .download-cta-inner { flex-direction: column; align-items: flex-start; }
+    .filters-row { flex-direction: column; align-items: stretch; }
+    .filter-group--right { margin-left: 0; }
+    .modal { padding: var(--space-lg); }
+    .logos-bar { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+    .houses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* ── Adaptations pour intégration Solutions IA (page standalone) ── */
+body { padding-top: 0 !important; }
+.site-header { display: none; }
+.page-hero { padding-top: 60px; }
+/* Shell bar Solutions IA */
+.sol-shell { height: 48px; background: #0a0a14; border-bottom: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 300; }
+.sol-shell-brand { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; color: #c9a84c; letter-spacing: 0.1em; text-transform: uppercase; }
+.sol-shell-sep { width: 1px; height: 16px; background: rgba(201,168,76,0.25); }
+.sol-shell-sub { font-family: 'Cinzel', Georgia, serif; font-size: 10px; color: #9b9080; font-weight: 400; }
+.sol-shell-links { display: flex; gap: 6px; }
+.sol-shell-link { font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #9b9080; padding: 0 10px; height: 28px; display: inline-flex; align-items: center; border: 1px solid transparent; text-decoration: none; transition: all 0.15s; }
+.sol-shell-link:hover, .sol-shell-link.active { color: #c9a84c; border-color: rgba(201,168,76,0.3); }
+/* Footer Arrow */
+.arrow-footer { border-top: 1px solid rgba(201,168,76,0.2); background: #07070e; display: flex; flex-direction: column; padding: 0; }
+.arrow-footer-top { display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 16px;border-bottom:1px solid rgba(201,168,76,0.15);height:32px; font-family:'Cinzel',Georgia,serif;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#9b9080; }
+.arrow-footer-top strong { color:#c9a84c;font-weight:600;margin-right:4px; }
+.arrow-footer-nav { display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 16px;flex-wrap:wrap; }
+
 </style>
 </head>
-<body>
+<body class="page-catalogue">
 
-<header class="shell">
-  <div class="shell-brand">
-    <span>🔥</span>
-    <span>Games of IBM Bob</span>
-    <span class="shell-sep"></span>
-    <span style="color:var(--text-muted);font-weight:400">Saison 1 · Arrow ECS France</span>
+<!-- ── Shell bar Arrow ECS France ───────────────────────────────────────── -->
+<div class="sol-shell">
+  <div class="sol-shell-brand">
+    <img src="data:image/png;base64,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" alt="Arrow ECS France" style="height:28px;width:auto;object-fit:contain;opacity:0.9">
+    <span class="sol-shell-sep"></span>
+    <span class="sol-shell-sub">Games of IBM Bob</span>
   </div>
-  <nav class="shell-nav">
-    <a href="./index.html">← Stratégie IA</a>
-    <a href="./hub.html">Hub IBM &amp; Red Hat</a>
-  </nav>
-</header>
-
-<!-- Hero -->
-<section class="hero">
-  <div class="logos-row">
-    <img src="data:image/png;base64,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" alt="Arrow ECS France" class="logo-img">
-    <div class="logo-divider"></div>
-    <img src="data:image/png;base64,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JCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIAEJSEACEpCABCQgAQlIQAISkIAEJCABCUhAAhKQgAQkIIGWJvD/ATcb3umqgnSlAAAAAElFTkSuQmCC" alt="IBM Partner Plus Distributor" class="logo-img" style="height:52px">
-  </div>
-  <div class="season-badge">🔥 Saison 1 &nbsp;·&nbsp; Épisodes &nbsp;·&nbsp; Arrow ECS France 🔥</div>
-  <h1 class="hero-title">
-    <span class="games">GAMES</span>
-    <span class="of">of</span>
-    <span class="ibmbob">IBM BOB</span>
-  </h1>
-  <p class="hero-tagline">Dans le royaume du développement et de la productivité</p>
-  <p class="hero-sub">Chaque épisode révèle une nouvelle Maison.<br>Des batailles technologiques. Une seule couronne.</p>
-  <div class="hero-divider"></div>
-</section>
-
-<!-- Épisodes -->
-<section class="section">
-  <div class="section-header">
-    <h2 class="section-title">Épisodes — Saison 1</h2>
-    <span class="section-count">5 épisodes disponibles</span>
-  </div>
-  <div class="episodes-grid">
-    
-  <div class="ep-card" data-yt="SAh1reAMLYI">
-    <div class="ep-thumb" onclick="openPlayer('SAh1reAMLYI', "La découverte du Royaume")">
-      <img src="https://img.youtube.com/vi/SAh1reAMLYI/mqdefault.jpg" alt="La découverte du Royaume" loading="lazy">
-      <div class="ep-play"><svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="ep-badge">S1 · EP1</div>
-      
-    </div>
-    <div class="ep-info">
-      <div class="ep-house" style="color:#c9a84c">👑 Maison IBM Bob</div>
-      <h3 class="ep-title">La découverte du Royaume</h3>
-      <p class="ep-desc">Saison 1, Épisode 1 — La naissance de la saga Games of IBM Bob. Découvrez le Royaume IBM et ses grandes Maisons.</p>
-      <button class="ep-btn" onclick="openPlayer('SAh1reAMLYI', "La découverte du Royaume")">▶ Regarder</button>
-    </div>
-  </div>
-  <div class="ep-card" data-yt="5_iVVIe1Udc">
-    <div class="ep-thumb" onclick="openPlayer('5_iVVIe1Udc', "Le Royaume de l'IBM i")">
-      <img src="https://img.youtube.com/vi/5_iVVIe1Udc/mqdefault.jpg" alt="Le Royaume de l'IBM i" loading="lazy">
-      <div class="ep-play"><svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="ep-badge">S1 · EP2</div>
-      
-    </div>
-    <div class="ep-info">
-      <div class="ep-house" style="color:#00a07a">🏛️ Maison Mainframe</div>
-      <h3 class="ep-title">Le Royaume de l'IBM i</h3>
-      <p class="ep-desc">Saison 1, Épisode 2 — Découvrez la Maison IBM i : la plateforme historique qui propulse encore aujourd'hui des milliers d'entreprises dans le monde.</p>
-      <button class="ep-btn" onclick="openPlayer('5_iVVIe1Udc', "Le Royaume de l'IBM i")">▶ Regarder</button>
-    </div>
-  </div>
-  <div class="ep-card" data-yt="dQw4w9WgXcQ">
-    <div class="ep-thumb" onclick="openPlayer('dQw4w9WgXcQ', "Le Bastion Indestructible")">
-      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="Le Bastion Indestructible" loading="lazy">
-      <div class="ep-play"><svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="ep-badge">S1 · EP3</div>
-      <div class="ep-duration">1:10:45</div>
-    </div>
-    <div class="ep-info">
-      <div class="ep-house" style="color:#00a07a">🏛️ Maison Mainframe</div>
-      <h3 class="ep-title">Le Bastion Indestructible</h3>
-      <p class="ep-desc">Le Mainframe IBM : 50 ans de puissance, aujourd'hui dans le cloud hybride.</p>
-      <button class="ep-btn" onclick="openPlayer('dQw4w9WgXcQ', "Le Bastion Indestructible")">▶ Regarder</button>
-    </div>
-  </div>
-  <div class="ep-card" data-yt="dQw4w9WgXcQ">
-    <div class="ep-thumb" onclick="openPlayer('dQw4w9WgXcQ', "Bob sur le Trône de Fer")">
-      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="Bob sur le Trône de Fer" loading="lazy">
-      <div class="ep-play"><svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="ep-badge">S1 · EP4</div>
-      <div class="ep-duration">55:08</div>
-    </div>
-    <div class="ep-info">
-      <div class="ep-house" style="color:#c9a84c">👑 Maison IBM Bob</div>
-      <h3 class="ep-title">Bob sur le Trône de Fer</h3>
-      <p class="ep-desc">IBM Bob : votre assistant IA pour coder, expliquer et déployer.</p>
-      <button class="ep-btn" onclick="openPlayer('dQw4w9WgXcQ', "Bob sur le Trône de Fer")">▶ Regarder</button>
-    </div>
-  </div>
-  <div class="ep-card" data-yt="dQw4w9WgXcQ">
-    <div class="ep-thumb" onclick="openPlayer('dQw4w9WgXcQ', "L'Armée des Développeurs")">
-      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="L'Armée des Développeurs" loading="lazy">
-      <div class="ep-play"><svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="ep-badge">S1 · EP5</div>
-      <div class="ep-duration">1:05:20</div>
-    </div>
-    <div class="ep-info">
-      <div class="ep-house" style="color:#e34c26">💻 Maison Dev</div>
-      <h3 class="ep-title">L'Armée des Développeurs</h3>
-      <p class="ep-desc">Les outils IBM pour les développeurs : génération de code, CI/CD, containers.</p>
-      <button class="ep-btn" onclick="openPlayer('dQw4w9WgXcQ', "L'Armée des Développeurs")">▶ Regarder</button>
-    </div>
-  </div>
-  </div>
-</section>
-
-<!-- Modal lecteur -->
-<div class="modal-overlay" id="modal" onclick="closePlayer(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <span class="modal-title" id="modal-title"></span>
-      <button class="modal-close" onclick="closePlayer()">✕</button>
-    </div>
-    <div class="modal-player">
-      <iframe id="yt-frame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Lecteur vidéo"></iframe>
-    </div>
+  <div class="sol-shell-links">
+    <a href="./index.html" class="sol-shell-link">Stratégie IA</a>
+    <a href="./ia.html" class="sol-shell-link">Solutions IA</a>
+    <a href="./hub.html" class="sol-shell-link">Hub IBM</a>
+    <a href="./games.html" class="sol-shell-link active">Games of IBM Bob</a>
   </div>
 </div>
 
-<!-- Footer -->
-<footer class="page-footer">
-  <div class="footer-left">Créé avec <strong>IBM Bob</strong> par Arrow ECS France &nbsp;·&nbsp; Focus Produits IBM <strong>2026</strong></div>
-  <div class="footer-links">
-    <a href="mailto:ibmsoftware.ecs.fr@arrow.com?subject=Contact%20%E2%80%94%20Games%20of%20IBM%20Bob" class="footer-link contact">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2.2 2L16 14.8 6.2 8zM4 24V9.9l11.4 7.6a1 1 0 0 0 1.2 0L28 9.9V24z"/></svg>
-      Contact
-    </a>
-    <a href="https://ibm.seismic.com/apps/doccenter/861ea1fd-99e0-44d7-9135-85412e5c28d1/doc/%252Fdd3359e5f7-a856-a91b-7688-41024b2ac637%252FdfNTY4NmVhOWItY2RkNS04ZWY3LTZkNzItZTQwZjczMWUyMjk1%252CPT0%253D%252CQ3Jvc3MgQnJhbmQ%253D%252FdfNDRmODBlMzMtY2ViMC0zMDI1LTVhNDEtNzg2OTg4MWVmZDBl%252COthers%252FdfOTRiYmU4NTQtNWY4NC03Y2QyLWZjYWUtOGIxYmFmZjkyZThk%252CPT0%253D%252CUm91bmR1cCBvciBzdW1tYXJ5%252Flfe4447073-dca8-4869-9361-8f3c27412fbf/grid/" target="_blank" rel="noopener" class="footer-link pteg">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M28 4H10a2 2 0 0 0-2 2v4H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM4 28V12h18v16zm24-6h-4V10a2 2 0 0 0-2-2H10V6h18z"/></svg>
-      Partner Technical Enablement
-    </a>
-    <a href="https://partnerportal.ibm.com/v2/fr/learning-progress" target="_blank" rel="noopener" class="footer-link badges">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M22 4a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm-1 4.27V30l-4-2-4 2V18.27a7.94 7.94 0 0 0 8 0zM4 6h10v2H4zm0 6h8v2H4zm0 6h6v2H4z"/></svg>
-      Badges IBM
-    </a>
-    <a href="./index.html" class="footer-link ia">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12zm-2-9h-2v-5h2zm4 0h-2v-5h2zm0-7h-6V9h6z"/></svg>
-      Stratégie IA IBM
-    </a>
-    <a href="./hub.html" class="footer-link hub">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2C8.3 2 2 8.3 2 16s6.3 14 14 14 14-6.3 14-14S23.7 2 16 2zm0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12-5.4 12-12 12zm4-16h-3V9h-2v5H9v2h6v7h2v-7h3v-2z"/></svg>
-      Hub IBM &amp; Red Hat
-    </a>
-    <a href="https://arrow-ojhj.github.io/synergies-map/?lang=fr" target="_blank" rel="noopener" class="footer-link synergies">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M19.41 15.59L13.83 10l1.41-1.41L21 10.17l-5.76 5.76zm-6.82 0L18 21.17 16.59 22.59 11 17l5.76-5.76zM16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/></svg>
-      Synergies Portfolio
-    </a>
-    <a href="https://pvillemagne.github.io/Observability_Arrow_IBM/" target="_blank" rel="noopener" class="footer-link obs">
-      <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="M22 16a6 6 0 1 1-6-6 6 6 0 0 1 6 6zm-6-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4zM2 15H0v2h2zm4.1-7.5L4.69 9l1.41 1.41 1.42-1.42zM15 2v2h2V2zm7.5 4.1L21 7.52l1.41 1.41 1.42-1.41zM32 15h-2v2h2zm-4.1 7.5-1.41-1.41-1.42 1.41 1.42 1.42zM17 30v-2h-2v2zm-7.5-4.1 1.41-1.42-1.41-1.41-1.42 1.41z"/></svg>
-      IBM Observabilité
-    </a>
+<!-- ── Page Hero ─────────────────────────────────────────────────────────── -->
+<section class="page-hero">
+  <div style="display:flex;align-items:center;justify-content:center;gap:32px;margin-bottom:28px;flex-wrap:wrap;">
+    <img src="data:image/png;base64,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" alt="Arrow ECS France" style="height:52px;width:auto;object-fit:contain;opacity:0.9">
+    <div style="width:1px;height:48px;background:rgba(201,168,76,0.3)"></div>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADpCAYAAACeLwrGAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAABLKADAAQAAAABAAAA6QAAAAAyyTbpAAABZGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNi4wLjAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkFkb2JlIEltYWdlUmVhZHk8L3htcDpDcmVhdG9yVG9vbD4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CgQ+9BsAACWuSURBVHgB7Z0JlFxVmcc7C9mXztIBIUDCJgkoGAKCOh6ioqIOAUZwGdTBGUQB5bgcRcYzBBVw1xz0CA6MAyLK4rAJInBMwIAICZpAQkI6e8jaSTrd6aTT6XTm9y+rKrW8qn63UtXV6f7fc75+7931u7/37tf33nfrvpoaOxMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARMwARPohgT6dEOdqqLSvn37BlDwkKoUvr/Qpj59+nSkLtHpEM6Hpq6rfWxoaNg7duzYNvRoQ899B6oP9VPdVMdKu1b0bS13IQe7/uXm0RX59e+KQg6SMt6InudUS9eOjo727du330H521M6NDc3Txw+fPiHUtdVPnZgrHaiQwOygca6leMWZBvGoJ1jsGtraztnwIABxwQnDEzQ3t7+CkmeCExWNDr174v+09H/sKIRyxC4a9euv5CNxM4E/kGgtbX1ch7Cqrm9e/e2NjY2Hpt5PzBYF1VNoeiCO/DegSxH/oBch5yDTEDUQw1ye/bseYR0FXf8M5izYsWKQUHKdRK5paXlcPJ9veLKUwDPxnWdqNNrgt3DSt7q/v37p4diVbr7Kj93mJV7XSXV0sVqCkHDuIlJeT/HDcgfkftpW/Poba3nPJYjbpcwR68pRxxxxEkoNS+WYjEi8bxMQ//DY0Q94Cj0EA84j56SgQ1W8k7y335fv3799lTrxvLwq+xcA6XrqukUk8UY4n0ceS89jl9hHG7nvD6OMaLn0NEVzPv27avn/FykLAaLOvZD938mvy65NxjHvZRlBwEbrORjwEOxmtPHq/VU0NiZEmnblVk+jVm9larplKlLjPN+GIaTifeB9evX/4Kj5ruKOuLLgPQrGqlMgfAdhKHBjh74y4IFCxYMOvnkk1tQrUvuDXrXlwnDQZ+N3xImbyEPheZgyjrPEfJ0bN26tWb06NE7Mnsm6KQ3aIND8qlyXD1P/efNm9c0derUTnsf1E9vZbvyn2ZzOQwWesvIDkNye8R4VcTtRu/dFcnZmZqACZiACZiACZiACfRyAh4SJh8Auvkaeo2s4vOg4UUDXf/0BKtexU+YMKG2ijqVpej6+vptxx9/fN6QhmUco0aOHDmwLIXEz2QnjJviR8+OyXMyGp/gJRzZuQRfaapgR3CqHpjABit5U3fu3Hnm4MGDL6ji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cIIMWV8Wc8pQbmS91ybm+GYpf45/J4/bSH8l+f+U8Nvx1ro0/apgEvp9ivNJxLmbnlas4Tjx7Uyg5xGg4XyWBiLXiuhnKZmykesdiH7+cg1DQRmtPIfR+Q3h+5hnuSoVyM9SavH6IqI3guqZ6GcmLyBzkVWIFklezTFraEYeZ+Cnn+RsR+oljY2N6R4N1zKA+9DlmVRZuUdWz7+Bxt1C/ruWLFmStciV+j6m9LivEX4Px8XE/RtH6adyWzFet+inMrn5EnYycZ/jqIWmKxClE5uF6PN5wrbRW9rNqvesMgnvS5762Y1+I6meWz3MtDo/7fDTP4xbCNdWPmKmvF9C6vHTPbgTOTadIHlC72s2/nLTc8N83XMIuIeVvJf8V5/H6bcjbq16URqurUUWIqtYjb2VY56j4T+A5zIa5YupwFGjRjXSiH7J9Us0uGmUo6FOLaKl57NIM5uew3P0nLKGSLwBe5leyGXEeQtyCKKFlWt0TLolHG+gN7Q85ZF7HDt2rNZS3UQZfVlVrqUUaYeOv6WX8hJDs8foQT2IbheT/xQiDOb8Rc7/jF5PMexN967SiWtqXiX9lYRPJ94pyTRr8HsckeEYgV79Vq5cmbXGizp2EHYj8bUodAxHDn0y6ySPtcS5AR2e4fwd5D9B8ZAXuX6O49McV3LMdXfiMQfR2jG7Hkogr9veQ+vZabW0YwAGYniBiJpH0k9KcueZsqKroeKhtUF527MQ1g9/DS0VR70p5akGrdXYWcYKv4QjjeaWpFNqrlGrthNxCVMeMnxaLR65hos4SifDIKdy0vNKhOltp/LXti36bd5Yzkch0lPGtAH/gmuciK9nR2mkg9KIjX7eo7zqOJfLKvMfXomFoamy5RWpP3noTaF015BTTvlrFX+kTsSXHmKSZsS5nQmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAmYgAlUnsD/A9uNAgapX6q+AAAAAElFTkSuQmCC" alt="IBM Distributor" style="height:52px;width:auto;object-fit:contain;opacity:0.9">
+  </div>
+  <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Cinzel',Georgia,serif;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:#c9a84c;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:6px 18px;margin-bottom:20px;">
+    <span>🔥</span> Saison 1 · 10 Épisodes
+  </div>
+  <h1 class="page-title">
+    <span class="page-title-deco">⚔</span>
+    Games of IBM Bob
+  </h1>
+  <p class="page-subtitle">Tous les replays IBM en streaming · 10 royaumes révélés · Arrow ECS France</p>
+</section>
+
+<!-- ── Filtres ───────────────────────────────────────────────────────────── -->
+<section class="catalogue-filters-bar">
+  <div class="container">
+    <div class="filters-row">
+      <div class="filter-group">
+        <label for="filter-category" class="filter-label">Royaume :</label>
+        <select id="filter-category" class="filter-select" onchange="applyFilters()">
+          <option value="">Tous les Royaumes</option>
+          <option value="ibm bob">👑 Royaume IBM Bob</option>
+<option value="ibm i">🏛️ Royaume IBM i</option>
+<option value="mainframe">⚡ Royaume Mainframe</option>
+<option value="maximo">🏰 Royaume IBM Maximo</option>
+<option value="cobol">⚙️ Royaume Modernisation</option>
+<option value="transition">🔮 Royaume Transformation Numérique</option>
+<option value="api">🔗 Royaume des API</option>
+<option value="souverainete">🛡️ Royaume Souveraineté</option>
+<option value="cybersecurite">🔐 Royaume Cybersécurité</option>
+<option value="planning">📊 Royaume Analytics</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-search" class="filter-label">Recherche :</label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="filter-search" class="filter-input" placeholder="Rechercher une vidéo…" oninput="debounceFilter()">
+        </div>
+      </div>
+      <div class="filter-group filter-group--right">
+        <span class="results-count" id="results-count">10 épisodes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Grille vidéos ─────────────────────────────────────────────────────── -->
+<section class="catalogue-section">
+  <div class="container">
+    <div class="video-grid" id="catalogue-grid">
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=SAh1reAMLYI','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #e8d070">
+        <img src="https://img.youtube.com/vi/SAh1reAMLYI/maxresdefault.jpg" alt="La Découverte du Royaume" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/SAh1reAMLYI/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">18:42</span>
+        <span class="ep-badge">ÉP. 1</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#e8d070;font-weight:600;">👑 Royaume IBM Bob</span>
+        </div>
+        <h3 class="card-title">La Découverte du Royaume</h3>
+        <p class="card-description">Le premier épisode de la saga Games of IBM Bob. Découvrez le Royaume IBM Bob et l'aventure qui commence.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>1.2k</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>87</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=SAh1reAMLYI" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=5_iVVIe1Udc','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #34d399">
+        <img src="https://img.youtube.com/vi/5_iVVIe1Udc/maxresdefault.jpg" alt="Les Secrets de l'IBM i" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/5_iVVIe1Udc/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">22:15</span>
+        <span class="ep-badge">ÉP. 2</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#34d399;font-weight:600;">🏛️ Royaume IBM i</span>
+        </div>
+        <h3 class="card-title">Les Secrets de l'IBM i</h3>
+        <p class="card-description">Plongez dans les secrets du Royaume IBM i, la plateforme qui fait tourner le monde sans faire de bruit.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>980</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>64</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=5_iVVIe1Udc" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=o3CinZ80Q7I','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #22c55e">
+        <img src="https://img.youtube.com/vi/o3CinZ80Q7I/maxresdefault.jpg" alt="Les Gardiens du Mainframe IBM Z" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/o3CinZ80Q7I/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">25:08</span>
+        <span class="ep-badge">ÉP. 3</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#22c55e;font-weight:600;">⚡ Royaume Mainframe</span>
+        </div>
+        <h3 class="card-title">Les Gardiens du Mainframe IBM Z</h3>
+        <p class="card-description">Le Royaume Mainframe IBM Z révèle ses gardiens légendaires. L'épine dorsale de l'économie mondiale.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>856</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>52</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=o3CinZ80Q7I" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=W5J-2NbEkA8','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #fbbf24">
+        <img src="https://img.youtube.com/vi/W5J-2NbEkA8/maxresdefault.jpg" alt="Le Royaume IBM Maximo, le Gardien des Actifs !" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/W5J-2NbEkA8/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">20:33</span>
+        <span class="ep-badge">ÉP. 4</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#fbbf24;font-weight:600;">🏰 Royaume IBM Maximo</span>
+        </div>
+        <h3 class="card-title">Le Royaume IBM Maximo, le Gardien des Actifs !</h3>
+        <p class="card-description">IBM Maximo prend vie dans cet épisode épique sur la gestion des actifs et la maintenance intelligente.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>743</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>48</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=W5J-2NbEkA8" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=fwpz_NIVX5s','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #60a5fa">
+        <img src="https://img.youtube.com/vi/fwpz_NIVX5s/maxresdefault.jpg" alt="La transformation du Royaume COBOL vers Java !" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/fwpz_NIVX5s/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">23:47</span>
+        <span class="ep-badge">ÉP. 5</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#60a5fa;font-weight:600;">⚙️ Royaume Modernisation</span>
+        </div>
+        <h3 class="card-title">La transformation du Royaume COBOL vers Java !</h3>
+        <p class="card-description">Comment moderniser le légendaire Royaume COBOL vers Java ? Un voyage épique de transformation.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>692</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>41</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=fwpz_NIVX5s" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=IITWDZJbQ6A','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #c4b5fd">
+        <img src="https://img.youtube.com/vi/IITWDZJbQ6A/maxresdefault.jpg" alt="Le Chancelier François, la modernisation du Trône !" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/IITWDZJbQ6A/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">16:20</span>
+        <span class="ep-badge ep-badge--spinoff">SPIN-OFF 2</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#c4b5fd;font-weight:600;">🔮 Royaume Transformation Numérique</span>
+        </div>
+        <h3 class="card-title">Le Chancelier François, la modernisation du Trône !</h3>
+        <p class="card-description">Spin-off : Le Chancelier François révèle les secrets de la transformation numérique du Royaume.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>521</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>35</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=IITWDZJbQ6A" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=vJ4oXK-ssRM','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #22d3ee">
+        <img src="https://img.youtube.com/vi/vJ4oXK-ssRM/maxresdefault.jpg" alt="Le Royaume des API remporte une bataille !" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/vJ4oXK-ssRM/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">21:55</span>
+        <span class="ep-badge">ÉP. 6</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#22d3ee;font-weight:600;">🔗 Royaume des API</span>
+        </div>
+        <h3 class="card-title">Le Royaume des API remporte une bataille !</h3>
+        <p class="card-description">Le Royaume des API entre en guerre. Les connecteurs, les intégrations — l'avenir se joue ici.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>634</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>43</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=vJ4oXK-ssRM" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=efh_dqkZQis','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #f472b6">
+        <img src="https://img.youtube.com/vi/efh_dqkZQis/maxresdefault.jpg" alt="La souveraineté entre les Royaumes !" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/efh_dqkZQis/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">19:28</span>
+        <span class="ep-badge">ÉP. 6</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#f472b6;font-weight:600;">🛡️ Royaume Souveraineté</span>
+        </div>
+        <h3 class="card-title">La souveraineté entre les Royaumes !</h3>
+        <p class="card-description">La souveraineté numérique est l'enjeu de ce chapitre. Qui contrôle les données contrôle le destin.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>578</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>38</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=efh_dqkZQis" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=jyvYh_rvTrw','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #f87171">
+        <img src="https://img.youtube.com/vi/jyvYh_rvTrw/maxresdefault.jpg" alt="La sécurité des royaumes est remise en cause !" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/jyvYh_rvTrw/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">24:12</span>
+        <span class="ep-badge">ÉP. 7</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#f87171;font-weight:600;">🔐 Royaume Cybersécurité</span>
+        </div>
+        <h3 class="card-title">La sécurité des royaumes est remise en cause !</h3>
+        <p class="card-description">Les forces obscures attaquent. Le Royaume Cybersécurité mobilise ses défenses dans une bataille épique.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>812</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>59</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=jyvYh_rvTrw" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="video-card" onclick="window.open('https://www.youtube.com/watch?v=AJlBDQ-CJi4','_blank')" style="cursor:pointer">
+      <div class="card-thumbnail" style="border-top:2px solid #2dd4bf">
+        <img src="https://img.youtube.com/vi/AJlBDQ-CJi4/maxresdefault.jpg" alt="Le Royaume de la Performance – Quand IBM Bob rencontre IBM Planning Analytics" loading="lazy"
+             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/AJlBDQ-CJi4/hqdefault.jpg'">
+        <div class="card-play-overlay">
+          <div class="card-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <span class="card-duration-badge">26:40</span>
+        <span class="ep-badge">ÉP. 8</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem;align-items:center;">
+          <span style="font-family:var(--font-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#2dd4bf;font-weight:600;">📊 Royaume Analytics</span>
+        </div>
+        <h3 class="card-title">Le Royaume de la Performance – Quand IBM Bob rencontre IBM Planning Analytics</h3>
+        <p class="card-description">IBM Planning Analytics s'allie à IBM Bob pour forger l'avenir de la performance et de l'intelligence des données.</p>
+        <div class="card-footer">
+          <div class="card-stats">
+            <span title="Vues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>467</span>
+            <span title="Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>31</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=AJlBDQ-CJi4" target="_blank" rel="noopener" class="card-download-btn" onclick="event.stopPropagation()" title="Voir sur YouTube">▶ YouTube</a>
+        </div>
+      </div>
+    </article>
+    </div>
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <div class="empty-icon">🏰</div>
+      <h3>Aucun épisode trouvé</h3>
+      <p>Modifiez vos filtres ou revenez bientôt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Royaumes ─────────────────────────────────────────────────────────── -->
+<section class="section houses-section" id="royaumes">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="section-title-deco">🏰</span> Les Royaumes de la Saison 1</h2>
+      <p class="section-subtitle">10 royaumes révélés · 2 encore scellés · cliquez pour filtrer</p>
+    </div>
+    <div class="houses-grid">
+<div class="house-card house-card--revealed" style="--house-color:#c9a84c;--house-border:#e8d070" onclick="filterByHouse('ibm bob')" title="Filtrer : Royaume IBM Bob">
+      <div class="house-card-inner">
+        <span class="house-icon">👑</span>
+        <span class="house-name">Royaume IBM Bob</span>
+        <span class="house-motto">Votre copilote IA pour tout construire</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#00a07a;--house-border:#34d399" onclick="filterByHouse('ibm i')" title="Filtrer : Royaume IBM i">
+      <div class="house-card-inner">
+        <span class="house-icon">🏛️</span>
+        <span class="house-name">Royaume IBM i</span>
+        <span class="house-motto">La puissance éprouvée. L'avenir assuré.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#1a6b4a;--house-border:#22c55e" onclick="filterByHouse('mainframe')" title="Filtrer : Royaume Mainframe">
+      <div class="house-card-inner">
+        <span class="house-icon">⚡</span>
+        <span class="house-name">Royaume Mainframe</span>
+        <span class="house-motto">Les gardiens de la puissance éprouvée.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#b45309;--house-border:#fbbf24" onclick="filterByHouse('maximo')" title="Filtrer : Royaume IBM Maximo">
+      <div class="house-card-inner">
+        <span class="house-icon">🏰</span>
+        <span class="house-name">Royaume IBM Maximo</span>
+        <span class="house-motto">Gardiens des actifs. Maîtres de la maintenance.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#1d4ed8;--house-border:#60a5fa" onclick="filterByHouse('cobol')" title="Filtrer : Royaume Modernisation">
+      <div class="house-card-inner">
+        <span class="house-icon">⚙️</span>
+        <span class="house-name">Royaume Modernisation</span>
+        <span class="house-motto">Moderniser le passé. Construire l'avenir.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#7c5cd8;--house-border:#c4b5fd" onclick="filterByHouse('transition')" title="Filtrer : Royaume Transformation Numérique">
+      <div class="house-card-inner">
+        <span class="house-icon">🔮</span>
+        <span class="house-name">Royaume Transformation Numérique</span>
+        <span class="house-motto">Moderniser. Transformer. Gouverner.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#0891b2;--house-border:#22d3ee" onclick="filterByHouse('api')" title="Filtrer : Royaume des API">
+      <div class="house-card-inner">
+        <span class="house-icon">🔗</span>
+        <span class="house-name">Royaume des API</span>
+        <span class="house-motto">Connecter. Intégrer. Accélérer.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#be185d;--house-border:#f472b6" onclick="filterByHouse('souverainete')" title="Filtrer : Royaume Souveraineté">
+      <div class="house-card-inner">
+        <span class="house-icon">🛡️</span>
+        <span class="house-name">Royaume Souveraineté</span>
+        <span class="house-motto">Souveraineté. Sécurité. Confidentialité.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#dc2626;--house-border:#f87171" onclick="filterByHouse('cybersecurite')" title="Filtrer : Royaume Cybersécurité">
+      <div class="house-card-inner">
+        <span class="house-icon">🔐</span>
+        <span class="house-name">Royaume Cybersécurité</span>
+        <span class="house-motto">Protéger. Détecter. Défendre.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--revealed" style="--house-color:#0d9488;--house-border:#2dd4bf" onclick="filterByHouse('planning')" title="Filtrer : Royaume Analytics">
+      <div class="house-card-inner">
+        <span class="house-icon">📊</span>
+        <span class="house-name">Royaume Analytics</span>
+        <span class="house-motto">Modéliser. Anticiper. Piloter.</span>
+        <div class="house-footer">
+          <span class="house-ep-count">1 épisode</span>
+          <span class="house-watch-link">Voir ▶</span>
+        </div>
+      </div>
+    </div>
+<div class="house-card house-card--sealed">
+      <div class="house-card-inner">
+        <span class="house-sealed-icon">🔒</span>
+        <span class="house-sealed-label">???</span>
+        <span class="house-sealed-motto">Épisode 11 — Le royaume sera révélé…</span>
+      </div>
+    </div>
+<div class="house-card house-card--sealed">
+      <div class="house-card-inner">
+        <span class="house-sealed-icon">🔒</span>
+        <span class="house-sealed-label">???</span>
+        <span class="house-sealed-motto">Épisode 12 — Le royaume sera révélé…</span>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ─────────────────────────────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">Épisodes</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">Royaumes</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-number">7.5k</span><span class="stat-label">Vues totales</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-number">S1</span><span class="stat-label">Saison en cours</span></div>
+  </div>
+</div>
+
+<!-- ── Footer Arrow ECS ─────────────────────────────────────────────────── -->
+<footer class="arrow-footer">
+  <div class="arrow-footer-top">
+    <div><strong>10</strong>Épisodes &nbsp;·&nbsp; <strong>10</strong>Royaumes &nbsp;·&nbsp; Saison 1</div>
+    <span style="color:#5a5248;">Games of IBM Bob / Arrow ECS France</span>
+    <span style="font-size:11px;color:#5a5248;letter-spacing:0.04em;">Créé avec <strong style="color:#c9a84c;font-weight:600;">IBM Bob</strong> par Arrow ECS France</span>
+  </div>
+  <div class="arrow-footer-nav">
+
+      <a href="mailto:ibmsoftware.ecs.fr@arrow.com?subject=Contact%20%E2%80%94%20Strat%C3%A9gie%20IA%20IBM&body=Bonjour%20%C3%A9quipe%20IBM%20Arrow%20ECS%20France%2C%0A%0AJe%20souhaite%20en%20savoir%20plus%20sur%20la%20Strat%C3%A9gie%20IA%20IBM.%0A%0ACordialement%2C"
+        title="Contacter l'équipe IBM Arrow ECS France"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #2e3350;color:#78a9ff;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s,border-color 0.15s;"
+        onmouseover="this.style.background='rgba(15,98,254,0.25)';this.style.borderColor='#0f62fe';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.borderColor='#2e3350';this.style.color='#78a9ff'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2.2 2L16 14.8 6.2 8zM4 24V9.9l11.4 7.6a1 1 0 0 0 1.2 0L28 9.9V24z"/>
+        </svg>
+        Contact
+      </a>
+
+      <a href="https://ibm.seismic.com/apps/doccenter/861ea1fd-99e0-44d7-9135-85412e5c28d1/doc/%252Fdd3359e5f7-a856-a91b-7688-41024b2ac637%252FdfNTY4NmVhOWItY2RkNS04ZWY3LTZkNzItZTQwZjczMWUyMjk1%252CPT0%253D%252CQ3Jvc3MgQnJhbmQ%253D%252FdfNDRmODBlMzMtY2ViMC0zMDI1LTVhNDEtNzg2OTg4MWVmZDBl%252COthers%252FdfOTRiYmU4NTQtNWY4NC03Y2QyLWZjYWUtOGIxYmFmZjkyZThk%252CPT0%253D%252CUm91bmR1cCBvciBzdW1tYXJ5%252Flfe4447073-dca8-4869-9361-8f3c27412fbf/grid/" target="_blank" rel="noopener"
+        title="PTEG Global IBM — Seismic"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #2e3350;color:#a56eff;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s,border-color 0.15s;"
+        onmouseover="this.style.background='rgba(105,41,196,0.3)';this.style.borderColor='#8a3ffc';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.borderColor='#2e3350';this.style.color='#a56eff'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M28 4H10a2 2 0 0 0-2 2v4H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM4 28V12h18v16zm24-6h-4V10a2 2 0 0 0-2-2H10V6h18z"/>
+        </svg>
+        Partner Technical Enablement Guide
+      </a>
+
+      <a href="https://partnerportal.ibm.com/v2/fr/learning-progress" target="_blank" rel="noopener"
+        title="Badges IBM — Partner Portal"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #2e3350;color:#42be65;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s,border-color 0.15s;"
+        onmouseover="this.style.background='rgba(8,122,51,0.25)';this.style.borderColor='#42be65';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.borderColor='#2e3350';this.style.color='#42be65'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M22 4a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm-1 4.27V30l-4-2-4 2V18.27a7.94 7.94 0 0 0 8 0zM4 6h10v2H4zm0 6h8v2H4zm0 6h6v2H4z"/>
+        </svg>
+        Badges IBM
+      </a>
+
+      <a href="./hub.html"
+        title="Hub Synergies IBM & Red Hat"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #7a1010;color:#ff8080;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s;"
+        onmouseover="this.style.background='rgba(238,0,0,0.15)';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.color='#ff8080'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M16 2C8.3 2 2 8.3 2 16s6.3 14 14 14 14-6.3 14-14S23.7 2 16 2zm0 26C9.4 28 4 22.6 4 16S9.4 4 16 4s12 5.4 12 12-5.4 12-12 12zm4-16h-3V9h-2v5H9v2h6v7h2v-7h3v-2z"/>
+        </svg>
+        Hub IBM &amp; Red Hat
+      </a>
+
+      <a href="./ia.html"
+        title="Solutions IA IBM — Produits détaillés"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #1a3a6e;color:#78a9ff;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s;"
+        onmouseover="this.style.background='rgba(69,137,255,0.15)';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.color='#78a9ff'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M22 16a6 6 0 1 1-6-6 6 6 0 0 1 6 6zm-6-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm-8-5h4v2H8zm0 6h4v2H8zm0 6h4v2H8zm12-5h4v2h-4zm0 6h4v2h-4z"/>
+        </svg>
+        Solutions IA — Produits
+      </a>
+
+      <a href="https://arrow-ojhj.github.io/synergies-map/?lang=fr" target="_blank" rel="noopener"
+        title="Synergies Portfolio IBM"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #2e3350;color:#c6c6c6;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s;"
+        onmouseover="this.style.background='rgba(60,60,90,0.95)';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.color='#c6c6c6'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M19.41 15.59L13.83 10l1.41-1.41L21 10.17l-5.76 5.76zm-6.82 0L18 21.17 16.59 22.59 11 17l5.76-5.76zM16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/>
+        </svg>
+        Synergies Portfolio IBM
+      </a>
+
+      <a href="https://pvillemagne.github.io/Observability_Arrow_IBM/" target="_blank" rel="noopener"
+        title="IBM Observabilité"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #3ddbd9;color:#3ddbd9;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s;"
+        onmouseover="this.style.background='rgba(0,167,164,0.25)';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.color='#3ddbd9'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M22 16a6 6 0 1 1-6-6 6 6 0 0 1 6 6zm-6-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4zM2 15H0v2h2zm4.1-7.5L4.69 9l1.41 1.41 1.42-1.42zM15 2v2h2V2zm7.5 4.1L21 7.52l1.41 1.41 1.42-1.41zM32 15h-2v2h2zm-4.1 7.5-1.41-1.41-1.42 1.41 1.42 1.42zM17 30v-2h-2v2zm-7.5-4.1 1.41-1.42-1.41-1.41-1.42 1.41z"/>
+        </svg>
+        IBM Observabilité
+      </a>
+
+      <a href="./games.html" title="Games of IBM Bob — Replays vidéo IBM"
+        style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:var(--cds-layer-01);border:1px solid #3a2800;color:#f1c21b;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s,border-color 0.15s;"
+        onmouseover="this.style.background='rgba(201,168,76,0.15)';this.style.borderColor='#c9a84c';this.style.color='#e8d070'"
+        onmouseout="this.style.background='var(--cds-layer-01)';this.style.borderColor='#3a2800';this.style.color='#f1c21b'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+          <path d="M25 10h-3V7a2 2 0 0 0-2-2H12a2 2 0 0 0-2 2v3H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2zm-13-3h8v3h-8zm4 14a5 5 0 1 1 5-5 5 5 0 0 1-5 5zm0-8a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/>
+        </svg>
+        Games of IBM Bob
+      </a>
+
   </div>
 </footer>
 
 <script>
-function openPlayer(ytId, title) {
-  document.getElementById('modal-title').textContent = title;
-  document.getElementById('yt-frame').src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0';
-  document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+const VIDEOS = [{'id': 1, 'ep': 1, 'season': 1, 'house': 'ibm bob', 'youtube_id': 'SAh1reAMLYI', 'title': 'La Découverte du Royaume', 'description': "Le premier épisode de la saga Games of IBM Bob. Découvrez le Royaume IBM Bob et l'aventure qui commence.", 'duration': '18:42', 'views': 1240, 'downloads': 87}, {'id': 2, 'ep': 2, 'season': 1, 'house': 'ibm i', 'youtube_id': '5_iVVIe1Udc', 'title': "Les Secrets de l'IBM i", 'description': 'Plongez dans les secrets du Royaume IBM i, la plateforme qui fait tourner le monde sans faire de bruit.', 'duration': '22:15', 'views': 980, 'downloads': 64}, {'id': 13, 'ep': 3, 'season': 1, 'house': 'mainframe', 'youtube_id': 'o3CinZ80Q7I', 'title': 'Les Gardiens du Mainframe IBM Z', 'description': "Le Royaume Mainframe IBM Z révèle ses gardiens légendaires. L'épine dorsale de l'économie mondiale.", 'duration': '25:08', 'views': 856, 'downloads': 52}, {'id': 16, 'ep': 4, 'season': 1, 'house': 'maximo', 'youtube_id': 'W5J-2NbEkA8', 'title': 'Le Royaume IBM Maximo, le Gardien des Actifs !', 'description': 'IBM Maximo prend vie dans cet épisode épique sur la gestion des actifs et la maintenance intelligente.', 'duration': '20:33', 'views': 743, 'downloads': 48}, {'id': 17, 'ep': 5, 'season': 1, 'house': 'cobol', 'youtube_id': 'fwpz_NIVX5s', 'title': 'La transformation du Royaume COBOL vers Java !', 'description': 'Comment moderniser le légendaire Royaume COBOL vers Java ? Un voyage épique de transformation.', 'duration': '23:47', 'views': 692, 'downloads': 41}, {'id': 14, 'ep': 2, 'season': 0, 'house': 'transition', 'youtube_id': 'IITWDZJbQ6A', 'title': 'Le Chancelier François, la modernisation du Trône !', 'description': 'Spin-off : Le Chancelier François révèle les secrets de la transformation numérique du Royaume.', 'duration': '16:20', 'views': 521, 'downloads': 35}, {'id': 20, 'ep': 6, 'season': 1, 'house': 'api', 'youtube_id': 'vJ4oXK-ssRM', 'title': 'Le Royaume des API remporte une bataille !', 'description': "Le Royaume des API entre en guerre. Les connecteurs, les intégrations — l'avenir se joue ici.", 'duration': '21:55', 'views': 634, 'downloads': 43}, {'id': 25, 'ep': 6, 'season': 1, 'house': 'souverainete', 'youtube_id': 'efh_dqkZQis', 'title': 'La souveraineté entre les Royaumes !', 'description': "La souveraineté numérique est l'enjeu de ce chapitre. Qui contrôle les données contrôle le destin.", 'duration': '19:28', 'views': 578, 'downloads': 38}, {'id': 23, 'ep': 7, 'season': 1, 'house': 'cybersecurite', 'youtube_id': 'jyvYh_rvTrw', 'title': 'La sécurité des royaumes est remise en cause !', 'description': 'Les forces obscures attaquent. Le Royaume Cybersécurité mobilise ses défenses dans une bataille épique.', 'duration': '24:12', 'views': 812, 'downloads': 59}, {'id': 24, 'ep': 8, 'season': 1, 'house': 'planning', 'youtube_id': 'AJlBDQ-CJi4', 'title': 'Le Royaume de la Performance – Quand IBM Bob rencontre IBM Planning Analytics', 'description': "IBM Planning Analytics s'allie à IBM Bob pour forger l'avenir de la performance et de l'intelligence des données.", 'duration': '26:40', 'views': 467, 'downloads': 31}];
+
+function sortKey(v) {
+  const ep = v.ep || 0;
+  if (v.season === 0) return ep * 10 + 5;
+  return ep * 10;
 }
-function closePlayer(e) {
-  if (e && e.target !== document.getElementById('modal')) return;
-  document.getElementById('modal').classList.remove('open');
-  document.getElementById('yt-frame').src = '';
-  document.body.style.overflow = '';
+
+function applyFilters() {
+  const house = document.getElementById('filter-category').value.toLowerCase();
+  const search = document.getElementById('filter-search').value.toLowerCase().trim();
+  const filtered = VIDEOS.filter(v => {
+    const matchHouse = !house || (v.house||'').toLowerCase() === house;
+    const matchSearch = !search ||
+      (v.title||'').toLowerCase().includes(search) ||
+      (v.description||'').toLowerCase().includes(search) ||
+      (v.house||'').toLowerCase().includes(search);
+    return matchHouse && matchSearch;
+  }).sort((a,b) => sortKey(a) - sortKey(b));
+  renderGrid(filtered);
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlayer(); });
+
+function renderGrid(videos) {
+  const grid = document.getElementById('catalogue-grid');
+  const empty = document.getElementById('empty-state');
+  const count = document.getElementById('results-count');
+  if (count) count.textContent = videos.length + ' épisode' + (videos.length!==1?'s':'');
+  if (videos.length === 0) {
+    grid.style.display = 'none'; empty.style.display = 'block'; return;
+  }
+  grid.style.display = ''; empty.style.display = 'none';
+  // Recacher/afficher les cartes par youtube_id
+  Array.from(grid.children).forEach(card => {
+    const img = card.querySelector('img');
+    if (!img) return;
+    const src = img.src || '';
+    const ytMatch = src.match(/youtube\.com\/vi\/([^\/]+)/);
+    if (!ytMatch) return;
+    const ytId = ytMatch[1];
+    const inList = videos.some(v => v.youtube_id === ytId);
+    card.style.display = inList ? '' : 'none';
+  });
+}
+
+function filterByHouse(key) {
+  const sel = document.getElementById('filter-category');
+  if (sel) { sel.value = key; }
+  applyFilters();
+  document.getElementById('catalogue-grid').scrollIntoView({behavior:'smooth'});
+}
+
+let debounceT;
+function debounceFilter() { clearTimeout(debounceT); debounceT = setTimeout(applyFilters, 250); }
 </script>
 </body>
 </html>
