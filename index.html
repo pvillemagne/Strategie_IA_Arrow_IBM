@@ -72,8 +72,7 @@
   #main { display: flex; flex: 1; overflow: hidden; }
   #map-area { position: relative; flex: 1; overflow: hidden; background: var(--cds-background); }
   #map-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-  #sidebar { width: 340px; flex-shrink: 0; border-left: 1px solid var(--cds-border-subtle-01); background: var(--cds-layer-01); display: flex; flex-direction: column; overflow: hidden; transition: width 0.2s; }
-  .view-solutions-active #sidebar { width: 460px; }
+  #sidebar { width: 340px; flex-shrink: 0; border-left: 1px solid var(--cds-border-subtle-01); background: var(--cds-layer-01); display: flex; flex-direction: column; overflow: hidden; }
   #sidebar-header { height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--cds-border-subtle-01); flex-shrink: 0; }
   .sidebar-title { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); }
   #close-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--cds-border-subtle-02); color: var(--cds-text-secondary); font-size: 18px; cursor: pointer; }
@@ -97,25 +96,6 @@
   .sb-q-icon { flex-shrink: 0; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; background: var(--cds-interactive); color: #fff; font-size: 10px; font-weight: 600; border-radius: 50%; margin-top: 1px; }
   .sidebar-empty { color: var(--cds-text-secondary); font-size: 13px; line-height: 1.5; padding: 8px 0; }
   .empty-hint { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-helper); margin-top: 12px; }
-  /* ── Cartes produits expandables (vue Solutions) ── */
-  .sb-prod-card { background: var(--cds-background); border: 1px solid var(--cds-border-subtle-01); border-left-width: 3px; margin-bottom: 8px; overflow: hidden; }
-  .sb-prod-header { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; cursor: pointer; user-select: none; }
-  .sb-prod-header:hover { background: var(--cds-background-hover); }
-  .sb-prod-dot { width: 9px; height: 9px; flex-shrink: 0; margin-top: 4px; }
-  .sb-prod-title { flex: 1; }
-  .sb-prod-name { font-size: 13px; font-weight: 600; color: var(--cds-text-primary); line-height: 1.3; }
-  .sb-prod-sub { font-family: var(--font-mono); font-size: 10px; color: var(--cds-text-secondary); margin-top: 2px; letter-spacing: 0.04em; }
-  .sb-prod-chevron { font-size: 10px; color: var(--cds-text-helper); flex-shrink: 0; margin-top: 5px; transition: transform 0.15s; }
-  .sb-prod-card.open .sb-prod-chevron { transform: rotate(180deg); }
-  .sb-prod-body { display: none; padding: 0 12px 12px; border-top: 1px solid var(--cds-border-subtle-01); }
-  .sb-prod-card.open .sb-prod-body { display: block; }
-  .sb-prod-desc { font-size: 12px; line-height: 1.55; color: var(--cds-text-secondary); margin: 10px 0 8px; }
-  .sb-prod-value { font-size: 12px; line-height: 1.45; color: var(--cds-text-primary); background: var(--cds-layer-01); padding: 8px 10px; border-left: 2px solid var(--cds-interactive); margin-bottom: 10px; }
-  .sb-prod-mini-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cds-text-helper); margin-bottom: 5px; }
-  .sb-prod-diffs { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
-  .sb-prod-diff { font-size: 11px; color: var(--cds-text-secondary); padding: 3px 8px; border-left: 2px solid var(--cds-border-subtle-02); }
-  .sb-prod-comps { display: flex; flex-wrap: wrap; gap: 4px; }
-  .sb-prod-comp { font-size: 10px; padding: 2px 6px; background: var(--cds-layer-01); border: 1px solid var(--cds-border-subtle-01); color: var(--cds-text-secondary); }
   #footer { border-top: 1px solid var(--cds-border-subtle-01); background: var(--cds-background); display: flex; flex-direction: column; flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cds-text-secondary); }
   #footer strong { color: var(--cds-text-primary); font-weight: 500; margin-right: 4px; }
   .footer-hint { color: var(--cds-text-helper); }
@@ -227,7 +207,6 @@
       <span class="shell-divider"></span>
       <button id="view-ia" class="view-btn active" type="button">Stratégie IA</button>
       <button id="view-obs" class="view-btn" type="button">Observabilité</button>
-      <button id="view-solutions" class="view-btn" type="button">Solutions IA</button>
     </div>
     <div class="shell-meta">
       <span class="shell-year">Focus Produits IBM <strong>2026</strong></span>
@@ -904,191 +883,8 @@ obs: {
     competitors:['ServiceNow AIOps','BMC Helix','Micro Focus Operations Bridge','Splunk ITSI'],
     products:['IBM Concert','IBM Turbonomic ARM','IBM Instana'],
   },
-}, // end obs view
-
-/* ─────────────── VUE SOLUTIONS IA ─────────────── */
-solutions: {
-  title: 'Solutions IA IBM — Produits & Différenciateurs',
-  subBarTitle: 'Solutions IA IBM — Cliquez sur un domaine pour explorer les produits',
-  hubGradient: { from:'#4589ff', mid:'#0043ce', to:'#001141' },
-  hubGlow: 'rgba(69,137,255,0.9)',
-  hubGlow2: 'rgba(69,137,255,0.6)',
-  concertColor: '#ee5396',
-  concertColorRgba: 'rgba(238,83,150,0.9)',
-  hubTextMain: 'IA',
-  hubTextSub: 'Solutions',
-  showLogo: false,
-  concertLabel: 'watsonx Platform',
-  concertSublabel: 'Plateforme IA Enterprise IBM',
-  kwItems: [
-    { a: -90, t: 'IA Responsable' }, { a: -40, t: 'Open Source' },
-    { a:   0, t: 'Cloud Hybride' },  { a:  40, t: 'AI Act Ready' },
-    { a:  90, t: 'Gouvernance' },    { a: 140, t: 'Modèles Granite' },
-    { a: 180, t: 'On-Premises' },    { a: 220, t: 'Multi-Cloud' },
-  ],
-  nodeColors: [
-    '#4589ff','#08bdba','#fa4d56','#f1c21b',
-    '#42be65','#ff832b','#a56eff','#ee5396','#78a9ff',
-  ],
-  nodes: [
-  /* 01 — IBM Power 11 */
-  { id:'sol_power11', angle:-90,
-    relay:{ icon:'chip', label:'Power 11' },
-    satellite:{ label:'IBM Power 11', sublabel:'IA sur infrastructure', gauge:true },
-    eyebrow:'Infrastructure IA',
-    desc:"L'IA sur IBM Power 11 accélère les workloads critiques en intégrant nativement l'inférence et l'analyse en temps réel. IBM Power11 est conçu pour les charges IA les plus exigeantes avec des accélérateurs MMA intégrés directement dans le processeur.",
-    value:"Jusqu'à 4× plus rapide pour les inférences IA que les générations précédentes. Idéal pour les charges IBM i, AIX et Linux nécessitant de l'IA embarquée on-premises.",
-    questions:["Vos workloads IA nécessitent-ils une faible latence d'inférence ?","Avez-vous des applications critiques sur IBM i ou AIX à moderniser avec l'IA ?","Cherchez-vous à exécuter des modèles IA directement sur votre infrastructure on-premises ?","Avez-vous des contraintes de souveraineté qui empêchent l'utilisation du cloud public pour l'IA ?"],
-    solProducts:[
-      { name:'IBM Power11 (S1022, S1024, S1014)', sub:'Serveurs IA enterprise', desc:"Le processeur Power11 intègre des accélérateurs MMA (Matrix Math Accelerator) pour l'inférence IA directement dans le silicium — sans GPU externe. Les modèles S1022, S1024 et S1014 couvrent tous les besoins.", value:"Performance d'inférence IA de niveau GPU sur infrastructure on-premises existante. 4× plus rapide que Power10.", diffs:['Accélérateurs MMA intégrés au processeur','Inférence IA sans GPU externe','Haute disponibilité native 99.9999%','Chiffrement mémoire transparente'], comps:['HPE ProLiant','Dell PowerEdge','Oracle SPARC','x86 Linux servers'] },
-      { name:'IBM AIX', sub:'IA & Analytics sur UNIX', desc:"IBM AIX est le système UNIX d'entreprise d'IBM, optimisé pour Power11. Les nouvelles capacités IA permettent d'exécuter des modèles d'inférence directement sur AIX sans migration vers le cloud.", value:"Exécutez vos modèles IA directement sur vos environnements AIX existants. Zéro migration, zéro risque.", diffs:['Accélérateurs MMA Power11','Inférence IA sans GPU externe','Sécurité LPAR de niveau militaire','Support IBM direct'], comps:['Oracle Solaris','HPE Itanium','x86 Linux UNIX-like'] },
-      { name:'IBM i', sub:'IA pour applications métier', desc:"IBM i sur Power11 intègre l'IA directement dans les applications métier critiques (ERP, finance, logistique) sans rupture applicative. Les API watsonx sont accessibles nativement depuis RPG et COBOL.", value:"Modernisez vos applications IBM i avec l'IA sans réécriture. Ajoutez la détection d'anomalies, la prédiction et l'automatisation à vos processus métier RPG/COBOL existants.", diffs:["Intégration IA native dans RPG et COBOL","API watsonx accessibles depuis IBM i","Accélération MMA pour l'inférence","Zéro migration de base de données"], comps:['Migration vers SAP S/4HANA cloud','Azure pour IBM i','x86 modernisation'] },
-      { name:'Red Hat OpenShift sur Power', sub:'Conteneurs IA sur Power', desc:"Red Hat OpenShift déployé sur IBM Power11 offre une plateforme Kubernetes enterprise pour orchestrer les workloads IA conteneurisés sur infrastructure on-premises avec GPU Operator et pipelines MLOps.", value:"Déployez watsonx.ai et les pipelines IA sur votre infrastructure Power existante, avec la puissance des accélérateurs MMA et la flexibilité de Kubernetes.", diffs:['GPU Operator natif','Red Hat OpenShift AI intégré','Pipeline MLOps','Catalogue d\'opérateurs certifiés'], comps:['VMware Tanzu','Rancher SUSE','Canonical MicroK8s'] },
-    ]
-  },
-  /* 02 — IBM Fusion */
-  { id:'sol_fusion', angle:-50,
-    relay:{ icon:'data', label:'Fusion' },
-    satellite:{ label:'IBM Fusion', sublabel:'Données & IA unifiées', gauge:true },
-    eyebrow:'Infrastructure Données IA',
-    desc:"IBM Fusion (anciennement IBM Spectrum Fusion) unifie le stockage, les données et l'IA en une plateforme cohérente pour les environnements hybrides et multi-cloud.",
-    value:"Réduit le temps de préparation des données IA de 60 %. Unifie les données structurées et non structurées pour alimenter directement les pipelines watsonx.",
-    questions:["Vos données sont-elles éparpillées sur plusieurs silos ?","Avez-vous du mal à alimenter vos modèles IA avec des données de qualité ?","Cherchez-vous à unifier vos données on-premises et cloud pour l'IA ?"],
-    solProducts:[
-      { name:'IBM Fusion HCI', sub:'Infrastructure convergée IA', desc:"IBM Fusion HCI est une infrastructure hyperconvergée conçue spécifiquement pour les workloads IA et analytiques. Elle combine calcul, stockage et réseau dans un système pré-validé qui déploie OpenShift et watsonx en quelques heures.", value:"Déployez watsonx en production en moins de 4 heures avec une infrastructure pré-validée. Élimine les risques d'intégration infrastructure.", diffs:['Déploiement watsonx en 4h','Infrastructure pré-validée IBM','Gestion unifiée calcul + stockage + IA','Support IBM de bout en bout'], comps:['Dell VxRail','Nutanix NCI','HPE GreenLake','Pure Storage FlashBlade'] },
-      { name:'IBM Fusion Software', sub:'Stockage software-defined', desc:"IBM Fusion Software fournit une couche de gestion de stockage software-defined qui unifie les données structurées et non structurées pour les pipelines IA watsonx.", value:"Accélérez l'alimentation de vos modèles IA avec des données unifiées. Réduisez la complexité de gestion du stockage avec une interface unique.", diffs:['Données unifiées pour IA','API S3 compatible','Tiering automatique','Chiffrement intégré'], comps:['NetApp ONTAP','Pure Storage','Dell PowerStore'] },
-      { name:'IBM Storage Scale', sub:'Stockage parallèle haute performance', desc:"IBM Storage Scale est le système de fichiers parallèle haute performance d'IBM pour les workloads IA et HPC. Il permet d'alimenter les GPU clusters avec des flux de données à très haute vitesse pour l'entraînement de modèles.", value:"Élimine les goulots d'étranglement I/O lors de l'entraînement de modèles IA. Les GPU restent occupés à 95% grâce au streaming de données continu.", diffs:['Throughput > 1 To/s pour entraînement IA','Accès parallèle depuis milliers de GPU','Tiering intelligent vers object storage','Support GPFS enterprise'], comps:['Lustre','BeeGFS','VAST Data','WekaIO'] },
-      { name:'watsonx.data', sub:'Lakehouse IA ouvert', desc:"watsonx.data est le lakehouse de données IA d'IBM basé sur Apache Iceberg. Il permet d'interroger les données où elles se trouvent avec un moteur SQL unifié, réduisant les coûts de stockage et accélérant les pipelines IA.", value:"Réduisez les coûts de stockage data de 50% en éliminant les silos. Alimentez watsonx.ai avec toutes vos données sans déplacement grâce aux requêtes fédérées.", diffs:['Apache Iceberg open standard','Requêtes fédérées multi-cloud','Moteurs multiples (Presto, Spark, Db2)','Catalogue de métadonnées unifié'], comps:['Databricks Unity Catalog','Snowflake','Amazon S3 + Athena','Azure Delta Lake'] },
-    ]
-  },
-  /* 03 — Cyberrésilience */
-  { id:'sol_cyber', angle:-10,
-    relay:{ icon:'shield', label:'Storage' },
-    satellite:{ label:'Cyberrésilience', sublabel:'IA & Sécurité données', gauge:true },
-    eyebrow:'Cyberrésilience IA',
-    desc:"L'IA dans le stockage IBM renforce la cyber résilience en détectant rapidement les anomalies et en protégeant les données critiques contre les attaques. IBM FlashSystem et IBM Storage Defender utilisent l'IA pour détecter les ransomwares en temps réel.",
-    value:"Détection des ransomwares en moins de 60 secondes grâce à l'IA. Réduit le RTO de 90 % avec la récupération automatisée.",
-    questions:["Avez-vous déjà subi une attaque ransomware ?","Votre infrastructure de stockage peut-elle détecter les anomalies en temps réel ?","Quel est votre RTO actuel en cas d'attaque ?","Avez-vous des copies immuables de vos données critiques ?"],
-    solProducts:[
-      { name:'IBM FlashSystem (9500/9200/7300)', sub:'Stockage NVMe All-Flash entreprise', desc:"IBM FlashSystem est la gamme de stockage all-flash NVMe d'IBM, avec IA intégrée pour détecter les ransomwares en temps réel via le moteur IBM Cyber Vault. Chaque contrôleur intègre un accélérateur IA dédié à l'analyse comportementale des patterns I/O.", value:"Détectez les ransomwares en <60 secondes sur vos données de production. Performance de 15M IOPS avec latence <70μs pour les workloads IA.", diffs:['IA de détection ransomware intégrée','Snapshots Safeguarded Copy immuables','Performance 15M IOPS / 70μs latence','Chiffrement AES-256 transparent'], comps:['NetApp AFF','Pure Storage FlashArray','Dell PowerStore','HPE Alletra'] },
-      { name:'IBM Storage Defender', sub:'Détection IA des menaces', desc:"IBM Storage Defender utilise l'IA pour surveiller en continu les données et détecter les comportements anormaux caractéristiques d'une attaque ransomware. Il orchestre la récupération automatique depuis des copies Safeguarded immuables.", value:"L'IA de Storage Defender analyse des millions d'événements/seconde pour détecter les ransomwares avant qu'ils n'impactent l'ensemble du SI.", diffs:['Détection IA en <60 secondes','Récupération automatisée depuis snapshots immuables','Intégration native FlashSystem','Tableau de bord cyber résilience unifié'], comps:['Cohesity DataProtect','Rubrik','Veeam avec WORM','Zerto'] },
-      { name:'IBM Storage Insights Pro', sub:'AIOps pour le stockage', desc:"IBM Storage Insights Pro est la plateforme AIOps pour la gestion des performances de stockage. Elle utilise l'IA pour prédire les pannes, optimiser les performances et prévenir les incidents avant qu'ils n'impactent les workloads IA.", value:"Prévenez 85 % des incidents de stockage grâce à l'IA prédictive. Optimisez les performances des workloads IA avec des recommandations automatiques.", diffs:['Prédiction de pannes IA 72h à l\'avance','Recommandations de tiering automatiques','Visibilité unifiée multi-vendor','Analyse prédictive de capacité'], comps:['NetApp ActiveIQ','Pure1','HPE InfoSight','Dell CloudIQ'] },
-      { name:'IBM Safeguarded Copy', sub:'Copies immuables anti-ransomware', desc:"IBM Safeguarded Copy crée des copies immuables et isolées des données critiques sur FlashSystem. Ces copies ne peuvent pas être chiffrées ou supprimées par des attaques ransomware, garantissant une récupération propre.", value:"Garantissez la récupérabilité de vos données même après une attaque ransomware sophistiquée. RPO quasi-nul avec des copies toutes les 30 minutes.", diffs:['Copies immuables non modifiables','Isolation logique du plan de contrôle','Récupération en minutes','Compatible compliance DORA/NIS2'], comps:['NetApp SnapVault','Pure Storage SafeMode','Cohesity Snapshots','Veeam immutable backup'] },
-    ]
-  },
-  /* 04 — IBM watsonx */
-  { id:'sol_watsonx', angle:50,
-    relay:{ icon:'brain', label:'watsonx' },
-    satellite:{ label:'IBM watsonx', sublabel:'Créer · Entraîner · Déployer', gauge:true },
-    eyebrow:'Plateforme IA Enterprise',
-    desc:"watsonx est la plateforme IA et data d'IBM, conçue pour les entreprises qui souhaitent une IA responsable, transparente et contrôlée. Elle permet de créer, entraîner et déployer des modèles de manière fiable, sécurisée et gouvernée.",
-    value:"Déployez des modèles IA en production 3× plus vite. Accédez à plus de 100 modèles de fondation avec gouvernance intégrée. Réduisez les coûts de développement IA de 40%.",
-    questions:["Cherchez-vous à créer vos propres modèles IA avec vos données métier ?","Avez-vous besoin d'une IA gouvernée et explicable pour votre conformité ?","Souhaitez-vous accéder à des modèles de fondation open source avec un support IBM ?","Avez-vous des cas d'usage IA spécifiques à votre secteur ?"],
-    solProducts:[
-      { name:'watsonx.ai', sub:'Studio IA & modèles de fondation', desc:"watsonx.ai est le studio IA d'IBM pour entraîner, valider, ajuster et déployer des modèles IA et de fondation. Il donne accès aux modèles IBM Granite ainsi qu'aux principaux modèles open source (Llama, Mistral, Mixtral).", value:"Développez des applications IA génératives avec vos données d'entreprise sans sacrifier la gouvernance. Ajustez des modèles Granite sur vos données métier.", diffs:['Modèles IBM Granite (open source, transparents)','Fine-tuning sur données métier','Registre de modèles et versionning','Déploiement one-click sur cloud hybride'], comps:['Azure OpenAI Studio','AWS SageMaker','Google Vertex AI','Databricks MLflow'] },
-      { name:'IBM Granite (LLM)', sub:'Modèles de fondation open source IBM', desc:"IBM Granite est la famille de modèles de langage de fondation open source d'IBM, entraînés sur des données d'entreprise documentées et transparentes. Disponibles en plusieurs tailles (3B à 34B paramètres).", value:"Des modèles IA entreprise dont vous connaissez les données d'entraînement. Granite bat les concurrents de même taille sur les tâches enterprise.", diffs:["100% transparent sur les données d'entraînement",'Apache 2.0 — vraiment open source','Optimisé pour les tâches enterprise','Spécialisations : code, finance, science, NLP'], comps:['Llama 3 (Meta)','Mistral','GPT-4o Mini','Gemma (Google)'] },
-      { name:'watsonx.data', sub:'Lakehouse IA ouvert', desc:"watsonx.data est le lakehouse de données IA d'IBM basé sur Apache Iceberg. Il permet d'interroger les données où elles se trouvent avec un moteur SQL unifié, réduisant les coûts de stockage.", value:"Réduisez les coûts de stockage data de 50% en éliminant les silos. Alimentez watsonx.ai avec toutes vos données sans déplacement.", diffs:['Apache Iceberg open standard','Requêtes fédérées multi-cloud','Moteurs multiples (Presto, Spark, Db2)','Catalogue de métadonnées unifié'], comps:['Databricks Unity Catalog','Snowflake','Amazon S3 + Athena','Azure Delta Lake'] },
-      { name:'watsonx.governance', sub:'IA responsable & conformité AI Act', desc:"watsonx.governance surveille en continu les modèles IA en production pour détecter les biais, la dérive et les risques de conformité — pour tous les modèles, y compris ceux de tiers (Azure OpenAI, AWS Bedrock).", value:"Répondez aux exigences du règlement IA européen (AI Act). Évitez des amendes pouvant atteindre 35M€ ou 7% du CA mondial.", diffs:['Gouvernance multi-modèles (IBM + tiers)','Détection de biais et dérive en temps réel','Rapports de conformité AI Act automatisés','Tableau de bord risques IA pour dirigeants'], comps:['Azure AI Content Safety','AWS Responsible AI','Fiddler AI','Arthur AI'] },
-    ]
-  },
-  /* 05 — IBM Bob */
-  { id:'sol_bob', angle:110,
-    relay:{ icon:'bob', label:'IBM Bob' },
-    satellite:{ label:'IBM Bob', sublabel:'Programmeur IA en binôme', gauge:true },
-    eyebrow:'Développement IA Assisté',
-    desc:"IBM Bob est le programmeur IA en binôme d'IBM, avec des capacités agentiques avancées pour tout le cycle de développement logiciel. Bob accélère le codage, la modernisation d'applications et la génération de scripts — en Python, YAML, Java, RPG, COBOL et PL/SQL.",
-    value:"Réduisez le time-to-code de semaines en heures. IBM Bob génère, explique et corrige le code directement dans l'IDE, propose des agents SDLC de bout en bout.",
-    questions:["Vos développeurs passent-ils trop de temps sur du code répétitif ?","Avez-vous des applications legacy (RPG, COBOL) à moderniser avec l'IA ?","Cherchez-vous un assistant IA de codage intégré à votre IDE ?","Avez-vous besoin d'une IA de codage conforme à votre politique de sécurité ?"],
-    solProducts:[
-      { name:'IBM Bob IDE Plugin', sub:'Assistance codage en temps réel', desc:"IBM Bob IDE est le plugin d'assistance à la programmation IA qui s'intègre dans VS Code, IntelliJ, Eclipse et les IDEs IBM i. Il propose de la complétion de code, la génération de fonctions entières, l'explication de code legacy et la détection de vulnérabilités.", value:"Augmentez la productivité des développeurs de 40%. Générez des tests unitaires, documentez le code legacy RPG/COBOL et détectez les secrets exposés directement dans l'IDE.", diffs:['Support natif IBM i (RPG, COBOL, CL)','Packages Premium IBM Z et Java modernisation','Détection secrets et CVE intégrée','Modèle Granite optimisé pour le code enterprise'], comps:['GitHub Copilot','Amazon Q Developer','Cursor','Tabnine'] },
-      { name:'IBM Bob Agent', sub:'SDLC agentique bout-en-bout', desc:"IBM Bob en mode Agent peut concevoir, coder, tester et déployer des solutions complètes de manière autonome. Il orchestre l'ensemble du cycle SDLC — de l'analyse des besoins à la mise en production — en s'appuyant sur watsonx.ai.", value:"De la spécification au déploiement en une seule session. IBM Bob Agent génère l'architecture, le code, les tests, la documentation et les pipelines CI/CD automatiquement.", diffs:['Orchestration SDLC complète (design → deploy)','Génération de pipelines CI/CD automatique','Intégration native GitHub, GitLab, IBM DevSecOps','Multi-langages : Python, Java, RPG, COBOL, YAML'], comps:['GitHub Copilot Workspace','Devin','Cursor Agent','Claude Code'] },
-      { name:'IBM Bob Desktop', sub:'IA locale & souveraine', desc:"IBM Bob Desktop est la version standalone d'IBM Bob qui s'exécute entièrement en local sur le poste du développeur, sans connexion cloud requise. Il embarque un modèle Granite optimisé pour fonctionner sur CPU/GPU local.", value:"Développez avec l'IA même en environnement isolé (air-gap, réseau sensible). Le code source ne quitte jamais la machine.", diffs:['100% local — zéro transmission de code vers le cloud','Modèle Granite embarqué optimisé CPU/GPU','Mode air-gap certifié pour environnements sensibles','Synchronisation optionnelle avec IBM Bob cloud'], comps:['Continue.dev (local)','Ollama + Copilot-like','LM Studio','Jan.ai'] },
-      { name:'IBM Bob Bazaar', sub:'Marketplace de skills & extensions', desc:"IBM Bob Bazaar est la marketplace officielle IBM d'extensions, de skills et de templates pour IBM Bob. Les équipes peuvent y publier, partager et réutiliser des skills personnalisés, des templates de prompt et des agents préconstruits.", value:"Capitalisez sur les développements IA de vos équipes. Le Bazaar permet de partager les skills Bob créés par une équipe avec toute l'organisation.", diffs:['Marketplace IBM certifiée avec validation sécurité','Skills partagés entre équipes et organisations','Templates préconstruits pour IBM i, Z, SAP, Salesforce','Monétisation possible des extensions tierces'], comps:['GitHub Marketplace','VS Code Extension Marketplace','JetBrains Plugin Marketplace','Cursor Directory'] },
-    ]
-  },
-  /* 06 — Agentic / Orchestrate */
-  { id:'sol_orchestrate', angle:170,
-    relay:{ icon:'agent', label:'Agentic' },
-    satellite:{ label:'Agentic – Orchestrate', sublabel:'watsonx.Orchestrate', gauge:true },
-    eyebrow:'IA Agentique & Automatisation',
-    desc:"L'IA agentique avec watsonx.Orchestrate automatise les tâches métier en toute autonomie, en s'adaptant aux besoins de l'utilisateur. Les agents IA peuvent raisonner, planifier et agir en chaîne pour accomplir des objectifs complexes sans intervention humaine constante.",
-    value:"Automatisez jusqu'à 70 % des tâches répétitives de vos équipes. Les agents IA watsonx.Orchestrate s'intègrent aux systèmes existants (SAP, Salesforce, ServiceNow).",
-    questions:["Vos équipes passent-elles du temps sur des tâches répétitives et manuelles ?","Cherchez-vous à créer des assistants IA métier sans coder ?","Avez-vous besoin d'intégrer l'IA avec SAP, Salesforce ou ServiceNow ?","Souhaitez-vous des agents IA capables de raisonner et d'agir de manière autonome ?"],
-    solProducts:[
-      { name:'watsonx.Orchestrate', sub:'Agents IA & automation métier', desc:"watsonx.Orchestrate permet de créer, déployer et gérer des agents IA qui automatisent les processus métier complexes. Les agents peuvent accéder aux outils d'entreprise, raisonner sur les données et exécuter des actions en toute autonomie avec supervision humaine configurable.", value:"Créez des agents IA métier en quelques heures sans expertise en programmation. Intégrez-les aux 100+ connecteurs prédéfinis (SAP, Salesforce, ServiceNow, Gmail, Slack).", diffs:['100+ connecteurs prédéfinis',"Création d'agents en langage naturel",'Supervision humaine configurable (HITL)','Multi-agents orchestration native'], comps:['Microsoft Copilot Studio','Salesforce Agentforce','ServiceNow AI Agents','Automation Anywhere'] },
-      { name:'watsonx Assistant', sub:'Assistants conversationnels IA', desc:"watsonx Assistant est la plateforme IBM pour créer des assistants virtuels et chatbots IA de niveau entreprise. Il intègre des LLM pour comprendre le langage naturel et s'intègre aux systèmes métier (CRM, ERP, bases de connaissances).", value:"Réduisez le volume de tickets support de 40 % et améliorez la satisfaction client avec des assistants IA disponibles 24/7. Déployez en multicanal (web, Teams, Slack, téléphonie).", diffs:['NLU enterprise de niveau bancaire','Intégration native ServiceNow, Salesforce, SAP','Déploiement multicanal unifié','Analytiques de conversations en temps réel'], comps:['Microsoft Copilot Studio','Google Dialogflow CX','Amazon Lex','Nuance'] },
-      { name:'IBM App Connect', sub:"Intégration d'applications IA", desc:"IBM App Connect est la plateforme d'intégration d'applications et d'API qui connecte les applications métier aux agents IA watsonx.Orchestrate. Elle offre 200+ connecteurs préconstruits.", value:"Connectez n'importe quelle application à vos agents IA en quelques heures avec des connecteurs préconstruits. Élimine le codage d'intégrations personnalisées.", diffs:['200+ connecteurs applicatifs préconstruits','Mapping de données assisté par IA','API management intégré','On-cloud, on-premises ou hybride'], comps:['MuleSoft (Salesforce)','Dell Boomi','Azure Integration Services','SAP Integration Suite'] },
-      { name:'IBM MQ', sub:'Messagerie enterprise & streaming', desc:"IBM MQ est la solution de messagerie d'entreprise de référence pour connecter les applications critiques aux pipelines IA. Il garantit la livraison des messages avec une fiabilité de 99.999% et s'intègre nativement à watsonx via le pont MQ-Kafka.", value:"Alimentez vos agents IA et pipelines watsonx avec des flux de données fiables depuis vos applications legacy et mainframe — sans rupture et sans perte de messages.", diffs:['Garantie de livraison des messages','Pont natif IBM MQ ↔ Kafka pour IA','Support mainframe (z/OS) natif','Chiffrement TLS et authentification forte'], comps:['RabbitMQ','ActiveMQ','Azure Service Bus','Amazon SQS'] },
-    ]
-  },
-  /* 07 — Governance IA */
-  { id:'sol_governance', angle:230,
-    relay:{ icon:'govern', label:'Governance' },
-    satellite:{ label:'Governance IA', sublabel:'watsonx.governance', gauge:true },
-    eyebrow:'Gouvernance & Conformité IA',
-    desc:"watsonx.governance garantit une utilisation fiable, transparente et conforme des modèles d'intelligence artificielle. Face au règlement européen AI Act (applicable 2026), watsonx.governance fournit les outils de conformité, d'audit et de contrôle.",
-    value:"Répondez aux exigences de l'AI Act européen avec une plateforme de gouvernance dédiée. Surveillez tous vos modèles IA (IBM et tiers) en temps réel.",
-    questions:["Êtes-vous soumis au règlement européen AI Act ?","Avez-vous une visibilité sur tous les modèles IA en production dans votre entreprise ?","Pouvez-vous expliquer les décisions prises par vos modèles IA ?","Votre entreprise utilise-t-elle des modèles IA de tiers (ChatGPT, Azure OpenAI) sans contrôle ?"],
-    solProducts:[
-      { name:'watsonx.governance', sub:'Plateforme de gouvernance IA', desc:"watsonx.governance surveille en continu tous les modèles IA en production — IBM et tiers — pour détecter les biais, la dérive des modèles et les risques de conformité. Il génère automatiquement les rapports d'audit requis par l'AI Act.", value:"Répondez aux exigences du règlement européen AI Act. Évitez des amendes pouvant atteindre 35M€ ou 7% du CA mondial avec une gouvernance automatisée.", diffs:['Gouvernance de tous modèles IA (IBM + tiers)','Détection de biais et dérive en temps réel','Rapports de conformité AI Act automatisés','Tableau de bord risques IA pour le COMEX'], comps:['OneTrust AI Governance','KPMG Trusted AI','Fiddler AI','Arthur AI'] },
-      { name:'IBM OpenPages', sub:'GRC & risques IA', desc:"IBM OpenPages est la plateforme de Governance, Risk & Compliance (GRC) d'IBM. Elle s'intègre à watsonx.governance pour fournir une vue unifiée des risques IA dans le contexte plus large des risques d'entreprise.", value:"Intégrez les risques IA dans votre framework GRC existant. OpenPages + watsonx.governance offre une visibilité complète des risques IA à la direction.", diffs:['Intégration native watsonx.governance','Workflows de validation et d\'escalade','Tableaux de bord risques pour le COMEX','Modèles de risques IA prédéfinis'], comps:['ServiceNow GRC','MetricStream','RSA Archer','LogicGate'] },
-      { name:'IBM AI Fairness 360', sub:'Détection des biais IA', desc:"IBM AI Fairness 360 est la boîte à outils open source d'IBM pour mesurer et atténuer les biais dans les modèles d'apprentissage automatique. Elle intègre 70+ métriques d'équité et 11 algorithmes de débiaisage.", value:"Détectez et corrigez les biais dans vos modèles IA avant leur déploiement en production. Conformité proactive avec l'AI Act sur les systèmes à haut risque.", diffs:['70+ métriques de biais documentées','11 algorithmes de débiaisage','Open source Apache 2.0','Intégration native watsonx.governance'], comps:['Fairlearn (Microsoft)','What-If Tool (Google)','Aequitas','AI Explainability 360'] },
-      { name:'IBM Databand', sub:'Observabilité des pipelines de données', desc:"IBM Databand surveille les pipelines de données qui alimentent les modèles IA, détectant automatiquement les anomalies, les dérives de données et les incidents qualité qui pourraient corrompre les modèles en production.", value:"Garantissez la qualité des données qui alimentent vos modèles IA. Détectez les dérives de données avant qu'elles n'impactent les prédictions des modèles en production.", diffs:['Monitoring pipelines IA en temps réel','Détection automatique des dérives de données','Alertes et remédiation automatisées','Compatible avec tous les frameworks ML'], comps:['Monte Carlo Data','Bigeye','Soda Core','Great Expectations'] },
-    ]
-  },
-  /* 08 — Sécurité / Guardium */
-  { id:'sol_securite', angle:290,
-    relay:{ icon:'lock', label:'Sécurité' },
-    satellite:{ label:'Sécurité des données', sublabel:'IBM Guardium', gauge:true },
-    eyebrow:'Sécurité des Données IA',
-    desc:"L'IA dans IBM Guardium anticipe les risques en détectant automatiquement les comportements suspects et les violations de données. IBM Guardium utilise l'IA pour protéger les données sensibles qui alimentent les modèles IA — conformes RGPD, PCI-DSS, HIPAA.",
-    value:"Détectez les violations de données en temps réel avec une précision IA 10× supérieure aux règles statiques. Protégez les pipelines IA des injections malveillantes.",
-    questions:["Vos données sensibles alimentent-elles des modèles IA sans contrôle de sécurité ?","Êtes-vous en conformité RGPD pour l'utilisation des données personnelles dans l'IA ?","Pouvez-vous détecter si vos données d'entraînement IA ont été altérées ?","Des fournisseurs externes ont-ils accès à vos données IA sensibles ?"],
-    solProducts:[
-      { name:'IBM Guardium Data Security Center', sub:'Protection unifiée des données IA', desc:"IBM Guardium Data Security Center est la plateforme unifiée de sécurité des données d'IBM. Elle surveille, classe et protège toutes les données d'entreprise — y compris celles utilisées pour entraîner et inférer des modèles IA — avec une IA de détection des menaces intégrée.", value:"Obtenez une visibilité complète sur toutes vos données IA sensibles en moins de 24h. Détectez automatiquement les accès non autorisés aux données d'entraînement.", diffs:['Découverte et classification IA automatique','Surveillance temps réel des accès données IA','Protection contre l\'empoisonnement de modèles','Conformité RGPD/AI Act intégrée'], comps:['Imperva Data Security','Varonis','Informatica AXON','Collibra'] },
-      { name:'IBM Guardium Data Protection', sub:'Audit et contrôle des accès', desc:"IBM Guardium Data Protection surveille en temps réel tous les accès aux bases de données, fichiers et services cloud qui contiennent des données utilisées par l'IA. Il bloque les accès non autorisés et génère des pistes d'audit complètes.", value:"Conformité RGPD et PCI-DSS sans impact sur les performances. Bloquez les accès non autorisés aux données IA en temps réel avec des règles comportementales.", diffs:['Monitoring en temps réel sans agent (STAP)','Blocage des accès non autorisés','Pistes d\'audit complètes pour audit','Support 60+ SGBD (Db2, Oracle, SQL Server, PostgreSQL)'], comps:['Imperva SecureSphere','Oracle Audit Vault','Privacera','BigID'] },
-      { name:'IBM Guardium Quantum Safe', sub:'Cryptographie post-quantique', desc:"IBM Guardium Quantum Safe prépare les entreprises à la menace quantique sur leurs données chiffrées. Il identifie tous les algorithmes cryptographiques vulnérables dans le SI et orchestre la migration vers des algorithmes post-quantiques NIST-approuvés.", value:"Protégez vos données IA contre la menace 'harvest now, decrypt later' des ordinateurs quantiques. IBM est le seul fournisseur avec une offre complète de cryptographie post-quantique.", diffs:['Discovery automatique des algorithmes vulnérables','Migration orchestrée vers post-quantique','Algorithmes NIST FIPS 203/204/205 (Kyber, Dilithium)','Seul fournisseur avec IBM Z post-quantique natif'], comps:['Thales CPL','Entrust','PQShield','Crypto4A'] },
-      { name:'IBM Guardium Key Lifecycle Manager', sub:'Gestion des clés de chiffrement', desc:"IBM Guardium Key Lifecycle Manager (GKLM) centralise la gestion du cycle de vie des clés de chiffrement pour toutes les données IA — au repos, en transit et en cours de traitement.", value:"Centralisez la gestion de toutes vos clés de chiffrement IA avec une auditabilité complète. Réduisez les risques de perte ou de fuite de clés avec une rotation automatisée.", diffs:['Support KMIP standard pour interopérabilité','Intégration IBM Z et HSM natifs','Rotation automatique des clés','Piste d\'audit complète pour conformité'], comps:['Thales CipherTrust','HashiCorp Vault','AWS KMS','Azure Key Vault'] },
-    ]
-  },
-  /* 09 — IBM Confluent / Event Streaming */
-  { id:'sol_confluent', angle:350,
-    relay:{ icon:'stream', label:'Confluent' },
-    satellite:{ label:'IBM Confluent', sublabel:'Event Streaming & IA', gauge:false },
-    eyebrow:'Streaming & IA Temps Réel',
-    desc:"IBM Confluent est la plateforme de streaming d'événements en temps réel (Apache Kafka enterprise) qui alimente les pipelines IA avec des données fraîches et continues. Elle relie les systèmes legacy IBM (MQ, mainframe) aux applications IA modernes.",
-    value:"Alimentez vos modèles IA avec des données en temps réel plutôt qu'en batch. Réduisez la latence des décisions IA de minutes à millisecondes.",
-    questions:["Vos modèles IA travaillent-ils sur des données en batch plutôt qu'en temps réel ?","Avez-vous des systèmes IBM MQ ou mainframe à connecter à vos pipelines IA ?","Vos décisions IA nécessitent-elles une latence inférieure à la seconde ?"],
-    solProducts:[
-      { name:'Confluent Platform (Kafka enterprise)', sub:'Streaming enterprise certifié IBM', desc:"Confluent Platform est la distribution Kafka enterprise de référence, avec Schema Registry, RBAC, connecteurs certifiés et support SLA. En partenariat stratégique avec IBM, elle alimente les pipelines IA watsonx avec des flux de données temps réel depuis toutes les sources d'entreprise.", value:"Backbone de streaming universel pour l'IA : ingérez des données temps réel depuis ERP, CRM, IoT et mainframe directement dans watsonx.ai.", diffs:['Partenariat stratégique certifié IBM','Schema Registry pour qualité données IA','RBAC et chiffrement enterprise natifs','Connecteurs certifiés pour IBM MQ, Db2, z/OS'], comps:['Amazon MSK','Azure Event Hubs','Google Pub/Sub','Red Hat AMQ Streams'] },
-      { name:'IBM Event Automation', sub:"Détection d'événements IA", desc:"IBM Event Automation permet de détecter des patterns d'événements complexes dans les flux Kafka et de déclencher des actions IA automatisées. Il transforme les événements bruts en opportunités business exploitables par les agents watsonx.Orchestrate.", value:"Transformez vos flux d'événements en déclencheurs d'actions IA. Détectez les opportunités business et les menaces en millisecondes avec le traitement d'événements complexes.", diffs:['CEP (Complex Event Processing) IA-assisté','No-code pour règles métier','Intégration native watsonx.Orchestrate','Visualisation temps réel des événements'], comps:['Azure Stream Analytics','AWS EventBridge','Esper CEP','Flink SQL'] },
-      { name:'IBM MQ → Kafka Bridge', sub:'Migration legacy vers streaming IA', desc:"Le pont IBM MQ / Confluent Kafka permet aux entreprises de connecter leurs systèmes de messagerie legacy IBM MQ aux pipelines IA modernes sans rupture. Les messages MQ sont traduits en événements Kafka en temps réel.", value:"Modernisez vos flux de données IA sans réécriture applicative. Réutilisez vos investissements IBM MQ pour alimenter directement vos modèles watsonx.ai — zéro migration.", diffs:['Pont MQ natif certifié IBM','Zéro réécriture applicative','Latence MQ → Kafka < 100ms','Continuité de service garantie 99.999%'], comps:['Tibco EMS','Solace PubSub+','ActiveMQ Artemis','HiveMQ'] },
-      { name:'Red Hat AMQ Streams', sub:'Kafka sur OpenShift', desc:"Red Hat AMQ Streams est la distribution Kafka certifiée Red Hat pour OpenShift. Il permet de déployer et opérer des clusters Kafka enterprise directement sur Red Hat OpenShift avec un opérateur Kubernetes dédié (Strimzi).", value:"Kafka enterprise managé sur votre OpenShift existant. Pas de plateforme séparée — votre équipe OpenShift gère Kafka comme n'importe quel workload conteneurisé.", diffs:['Opérateur Strimzi certifié Red Hat','Intégration native OpenShift (RBAC, NetworkPolicy)','Support Red Hat enterprise','Mirror Maker 2 pour geo-réplication'], comps:['Confluent Platform','Amazon MSK','Bitnami Kafka','Apache Kafka vanilla'] },
-    ]
-  },
-  ],
-  hubData: {
-    id:'sol_hub',
-    label:'IA — Solutions IBM',
-    desc:"IBM positionne l'IA comme le moteur de transformation de toutes ses lignes de produits. Chaque domaine — infrastructure, données, sécurité, gouvernance, automatisation — intègre l'IA nativement pour offrir une valeur augmentée.",
-    value:"IBM est le seul fournisseur offrant une stratégie IA complète couvrant l'infrastructure (Power11), les données (Fusion/watsonx.data), la plateforme IA (watsonx.ai), la gouvernance (watsonx.governance), la sécurité (Guardium), l'agentic (Orchestrate) et la cyberrésilience (Storage Defender).",
-    questions:["Avez-vous une stratégie IA globale pour votre entreprise ?","Cherchez-vous à aller au-delà des expérimentations IA vers une IA en production ?","Avez-vous besoin d'une IA gouvernée et conforme au règlement européen ?","Votre infrastructure actuelle est-elle prête pour les workloads IA ?"],
-    products:['watsonx (ai + data + governance)','IBM Power11','IBM Fusion','IBM Guardium','watsonx.Orchestrate','IBM Bob']
-  },
-  concertData: {
-    id:'sol_watsonx_platform',
-    label:'watsonx Platform',
-    sublabel:'Plateforme IA enterprise d\'IBM',
-    desc:"L'anneau orbital watsonx représente la plateforme IA transverse d'IBM qui fédère tous les domaines de la rosace. watsonx fournit les modèles de fondation, les pipelines de données, la gouvernance et les outils d'automatisation.",
-    value:"Une plateforme IA unifiée pour toute l'entreprise. watsonx permet d'exploiter l'IA sur n'importe quelle infrastructure (Power, cloud hybride, on-premises), de gouverner tous les modèles (IBM et tiers) et d'automatiser les workflows complexes — avec une conformité AI Act intégrée.",
-    questions:["Cherchez-vous une plateforme IA unifiée pour toute l'entreprise ?","Avez-vous besoin d'une IA fonctionnant sur cloud hybride et on-premises ?"],
-    differentiators:["Seule plateforme IA couvrant données + modèles + gouvernance","Modèles IBM Granite open source et transparents","Déploiement sur tout cloud hybride ou on-premises","Conformité AI Act intégrée nativement"],
-    competitors:['Azure AI Platform','AWS Bedrock + SageMaker','Google Cloud Vertex AI','Databricks Mosaic AI'],
-    products:['watsonx.ai','watsonx.data','watsonx.governance','IBM Granite','IBM OpenShift AI'],
-  },
-}, // end solutions view
-
 }; // end VIEWS
+
 
 let currentView = 'ia';
 let selectedId = null;
@@ -1452,28 +1248,6 @@ function renderSidebarConcert() {
     ${diffHtml}${compHtml}${productsHtml}${qHtml}`;
 }
 
-function renderProductCards(nodeData, nodeColor) {
-  if (!nodeData.solProducts || !nodeData.solProducts.length) return '';
-  const cc = nodeColor || '#0f62fe';
-  return nodeData.solProducts.map((p, i) => `
-    <div class="sb-prod-card" style="border-left-color:${cc}" data-pidx="${i}">
-      <div class="sb-prod-header">
-        <div class="sb-prod-dot" style="background:${cc}"></div>
-        <div class="sb-prod-title">
-          <div class="sb-prod-name">${esc(p.name)}</div>
-          <div class="sb-prod-sub">${esc(p.sub)}</div>
-        </div>
-        <div class="sb-prod-chevron">▼</div>
-      </div>
-      <div class="sb-prod-body">
-        <p class="sb-prod-desc">${esc(p.desc)}</p>
-        <div class="sb-prod-value">${esc(p.value)}</div>
-        ${p.diffs && p.diffs.length ? `<p class="sb-prod-mini-label">Différenciateurs</p><div class="sb-prod-diffs">${p.diffs.map(d=>`<div class="sb-prod-diff">◆ ${esc(d)}</div>`).join('')}</div>` : ''}
-        ${p.comps && p.comps.length ? `<p class="sb-prod-mini-label">Vs concurrents</p><div class="sb-prod-comps">${p.comps.map(c=>`<span class="sb-prod-comp">${esc(c)}</span>`).join('')}</div>` : ''}
-      </div>
-    </div>`).join('');
-}
-
 function renderSidebar(id) {
   const inner = document.getElementById('sidebar-inner');
   const vd = VIEWS[currentView];
@@ -1509,34 +1283,6 @@ function renderSidebar(id) {
 
   const data = id === 'hub' ? HUB_DATA : NODES.find(n => n.id === id);
   if (!data) return;
-
-  /* ── Vue Solutions : cartes produit expandables ── */
-  if (currentView === 'solutions' && id !== 'hub') {
-    const ni = NODES.findIndex(n => n.id === id);
-    const nodeColor = (vd.nodeColors && vd.nodeColors[ni]) || '#4589ff';
-    const qHtml = data.questions ? `
-      <p class="sb-section-label">Questions de découverte</p>
-      <div class="sb-questions">${data.questions.map(q=>`<div class="sb-question-item"><span class="sb-q-icon">?</span><span>${esc(q)}</span></div>`).join('')}</div>` : '';
-    inner.innerHTML = `
-      <p class="sb-eyebrow">${esc(data.eyebrow || 'Domaine IA')}</p>
-      <p class="sb-name">${esc(data.satellite.label)}</p>
-      ${data.satellite.sublabel ? `<p class="sb-subtitle">${esc(data.satellite.sublabel)}</p>` : '<div class="sb-sep"></div>'}
-      <p class="sb-section-label">Description</p>
-      <p class="sb-desc">${esc(data.desc)}</p>
-      <p class="sb-section-label">Valeur client</p>
-      <div class="sb-value" style="border-left-color:${nodeColor}">${esc(data.value)}</div>
-      <p class="sb-section-label">Produits IBM — Cliquez pour voir le détail</p>
-      ${renderProductCards(data, nodeColor)}
-      ${qHtml}`;
-    /* Bind expand/collapse on product cards */
-    inner.querySelectorAll('.sb-prod-header').forEach(h => {
-      h.addEventListener('click', () => {
-        const card = h.closest('.sb-prod-card');
-        card.classList.toggle('open');
-      });
-    });
-    return;
-  }
 
   let subgraphHtml = '';
   if (data.subgraph) {
@@ -1583,21 +1329,22 @@ document.getElementById('close-btn').addEventListener('click', () => {
 });
 
 /* View toggle buttons */
-function setView(v) {
-  if (currentView === v) return;
-  currentView = v;
+document.getElementById('view-ia').addEventListener('click', () => {
+  if (currentView === 'ia') return;
+  currentView = 'ia';
   selectedId = null; selectedSubId = null; selectedConcert = false;
-  ['ia','obs','solutions'].forEach(k => {
-    const btn = document.getElementById('view-' + k);
-    if (btn) btn.classList.toggle('active', k === v);
-  });
-  /* Sidebar large en mode solutions */
-  document.getElementById('main').classList.toggle('view-solutions-active', v === 'solutions');
+  document.getElementById('view-ia').classList.add('active');
+  document.getElementById('view-obs').classList.remove('active');
   renderSidebar(null); render();
-}
-document.getElementById('view-ia').addEventListener('click', () => setView('ia'));
-document.getElementById('view-obs').addEventListener('click', () => setView('obs'));
-document.getElementById('view-solutions').addEventListener('click', () => setView('solutions'));
+});
+document.getElementById('view-obs').addEventListener('click', () => {
+  if (currentView === 'obs') return;
+  currentView = 'obs';
+  selectedId = null; selectedSubId = null; selectedConcert = false;
+  document.getElementById('view-obs').classList.add('active');
+  document.getElementById('view-ia').classList.remove('active');
+  renderSidebar(null); render();
+});
 
 let rt;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 60); });
