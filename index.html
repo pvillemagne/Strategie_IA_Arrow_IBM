@@ -251,9 +251,9 @@
     </aside>
   </main>
   <footer id="footer">
-<div class="page-footer" style="border-top:1px solid var(--cds-border-subtle-01);background:var(--cds-background);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:8px 16px;">
+<div class="page-footer">
   <div class="page-footer-left">
-    Créé avec <strong>IBM Bob</strong> par Arrow ECS France &nbsp;·&nbsp; Focus Produits IBM <strong>2026</strong>
+    <strong>1</strong> Hub &nbsp;·&nbsp; <strong id="stat-nodes"></strong> Domaines &nbsp;·&nbsp; Créé avec <strong>IBM Bob</strong>
   </div>
   <div class="page-footer-links">
     <a href="mailto:ibmsoftware.ecs.fr@arrow.com?subject=Contact%20%E2%80%94%20Strat%C3%A9gie%20IA%20IBM&body=Bonjour%20%C3%A9quipe%20IBM%20Arrow%20ECS%20France%2C%0A%0AJe%20souhaite%20en%20savoir%20plus.%0A%0ACordialement%2C" class="footer-link contact">
@@ -967,8 +967,10 @@ function render() {
   const CONCERT_DATA = vd.concertData;
   const NODE_COLORS = vd.nodeColors;
 
-  document.getElementById('stat-nodes').textContent = NODES.length + ' ';
-  document.getElementById('sub-bar-title').textContent = vd.subBarTitle;
+  const statNodes = document.getElementById('stat-nodes');
+  if (statNodes) statNodes.textContent = NODES.length + ' ';
+  const subBarTitle = document.getElementById('sub-bar-title');
+  if (subBarTitle) subBarTitle.textContent = vd.subBarTitle;
   /* CSS custom property for concert ring color */
   document.getElementById('app').style.setProperty('--concert-color', vd.concertColor);
 
