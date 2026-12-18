@@ -2076,7 +2076,7 @@ const VIDEOS = [{'id': 1, 'ep': 1, 'season': 1, 'house': 'ibm bob', 'youtube_id'
 
 function sortKey(v) {
   const ep = v.ep || 0;
-  if (v.season === 0) return ep * 10 + 5;
+  if (v.season === 0) return 55 + (ep - 1);
   return ep * 10;
 }
 
