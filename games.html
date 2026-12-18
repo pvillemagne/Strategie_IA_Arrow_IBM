@@ -1483,17 +1483,21 @@ button { cursor: pointer; border: none; background: none; }
 </head>
 <body class="page-catalogue">
 
-<header class="shell">
+<header class="shell-bar">
   <div class="shell-brand">
-    <div class="shell-logo">
-      <span class="shell-ibm">IBM</span>
-      <span class="shell-sep"></span>
-      <span class="shell-rh">Red Hat</span>
-    </div>
-    <span class="shell-sep"></span>
-    <span class="shell-title">Games of IBM Bob — Arrow ECS France</span>
+    <span class="shell-wordmark">Arrow ECS France</span>
+    <span class="shell-divider"></span>
+    <button class="view-btn" type="button" onclick="location.href='./index.html'">Stratégie IA</button>
+    <button class="view-btn" type="button" onclick="location.href='./ia.html'">Solutions IA</button>
+    <button class="view-btn" type="button" onclick="location.href='https://pvillemagne.github.io/Observability_Arrow_IBM/'">Observabilité</button>
+    <button class="view-btn active" type="button">Games of IBM Bob</button>
   </div>
-  <div class="shell-meta">Focus Produits <strong>2026</strong></div>
+  <div class="shell-meta">
+    <span class="shell-year">Focus Produits IBM <strong>2026</strong></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Changer le thème">
+      <span class="icon-glyph" aria-hidden="true">◐</span>
+    </button>
+  </div>
 </header>
 
 <!-- ── Page Hero ─────────────────────────────────────────────────────────── -->
@@ -2031,7 +2035,7 @@ button { cursor: pointer; border: none; background: none; }
 <!-- Footer -->
 <footer class="page-footer">
   <div class="page-footer-left">
-    Créé avec <strong>IBM Bob</strong> par Arrow ECS France &nbsp;·&nbsp; Focus Produits IBM <strong>2026</strong>
+    <strong>1</strong> Hub &nbsp;·&nbsp; <strong>11</strong> Épisodes &nbsp;·&nbsp; Créé avec <strong>IBM Bob</strong>
   </div>
   <div class="page-footer-links">
     <a href="mailto:ibmsoftware.ecs.fr@arrow.com?subject=Contact%20%E2%80%94%20Strat%C3%A9gie%20IA%20IBM&body=Bonjour%20%C3%A9quipe%20IBM%20Arrow%20ECS%20France%2C%0A%0AJe%20souhaite%20en%20savoir%20plus.%0A%0ACordialement%2C" class="footer-link contact">
